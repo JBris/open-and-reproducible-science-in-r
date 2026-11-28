@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1] - 2026-11-29
+
+### Fixed
+
+- Create `workspace/` at the project root in the `targets` exercise so
+  the pipeline template can be copied when R is running from a subdirectory.
+
 ## [1.0.0] - 2026-11-28
 
 ### Added
@@ -251,7 +258,8 @@
 - Replaced earlier modelling workshop content with an integrated reproducibility workflow using GitHub, renv, Docker, targets, Quarto, and Zenodo.
 - Generalised the workshop pages for reuse across events, with event-specific details in announcements.
 
-[Unreleased]: https://github.com/JBris/open-and-reproducible-science-in-r/compare/v1.0.0...main
+[Unreleased]: https://github.com/JBris/open-and-reproducible-science-in-r/compare/v1.0.1...main
+[1.0.1]: https://github.com/JBris/open-and-reproducible-science-in-r/releases/tag/v1.0.1
 [1.0.0]: https://github.com/JBris/open-and-reproducible-science-in-r/releases/tag/v1.0.0
 [0.9.0]: https://github.com/JBris/open-and-reproducible-science-in-r/releases/tag/v0.9.0
 [0.8.0]: https://github.com/JBris/open-and-reproducible-science-in-r/releases/tag/v0.8.0
