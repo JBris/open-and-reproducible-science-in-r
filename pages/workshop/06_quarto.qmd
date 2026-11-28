@@ -53,7 +53,7 @@ withr::with_dir(
 )
 use_workshop_book_outputs()
 
-dir.create("workspace", showWarnings = FALSE)
+dir.create(here::here("workspace"), showWarnings = FALSE)
 report <- here::here("workspace", "report.qmd")
 if (!file.exists(report)) {
   stopifnot(file.copy(
@@ -222,9 +222,9 @@ To try one, create a separate article directory and start from the
 [Elsevier template](https://github.com/quarto-journals/elsevier): 
 
 ```{bash add-quarto-template, eval = FALSE, output = TRUE, echo = TRUE}
-rm -rf /home/rstudio/health-wellbeing-article
-mkdir -p /home/rstudio/health-wellbeing-article
-cd /home/rstudio/health-wellbeing-article
+rm -rf ${HOME}/health-wellbeing-article
+mkdir -p ${HOME}/health-wellbeing-article
+cd ${HOME}/health-wellbeing-article
 quarto use template quarto-journals/elsevier --no-prompt
 ```
 

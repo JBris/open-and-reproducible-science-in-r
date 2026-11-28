@@ -2,10 +2,18 @@
 
 ## [1.0.1] - 2026-11-29
 
+### Changed
+
+- Use `$HOME` for the pipeline path in the Git hash comparison and for the
+  article directory in the Elsevier example.
+- Refresh the rendered workshop HTML and PDF, search index, and sitemap.
+
 ### Fixed
 
 - Create `workspace/` at the project root in the `targets` exercise so
   the pipeline template can be copied when R is running from a subdirectory.
+- Create `workspace/` at the project root in the Quarto report exercise so
+  the report template is copied to the directory used for rendering.
 
 ## [1.0.0] - 2026-11-28
 
