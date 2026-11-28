@@ -2,6 +2,8 @@
 title: "Preparation"
 subtitle: "Before the session · MyBinder"
 editor: visual
+editor_options:
+  chunk_output_type: console
 ---
 
 ## Learning objectives

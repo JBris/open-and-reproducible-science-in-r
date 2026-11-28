@@ -7,6 +7,8 @@ execute:
   warning: false
   message: false
 engine: knitr
+editor_options:
+  chunk_output_type: console
 ---
 
 ## Introduction

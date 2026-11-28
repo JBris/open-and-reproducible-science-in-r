@@ -3,6 +3,8 @@ title: "GitHub releases, Zenodo and archiving"
 subtitle: "Conceptual · GitHub releases and Zenodo"
 editor: visual
 link-citations: true
+editor_options:
+  chunk_output_type: console
 ---
 
 ## Introduction

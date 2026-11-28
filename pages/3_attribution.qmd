@@ -1,6 +1,8 @@
 ---
 title: "Attribution"
 subtitle: "Open and Reproducible Science in R"
+editor_options:
+  chunk_output_type: console
 ---
 
 ## Workshop inspiration
