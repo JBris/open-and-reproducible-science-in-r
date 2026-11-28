@@ -10,18 +10,13 @@ execute:
 
 ## Introduction
 
-We will store versions of the
-documented dataset and retrieve a model by its
-identifier. By the end, you should be able to explain how a version
-identifier links a result to the exact input that produced it.
+We will store versions of the documented dataset and retrieve a model by its identifier. By the end, you should be able to explain how a version identifier links a result to the exact input that produced it.
 
 ## Store dataset versions with pins
 
-A *pins* board stores named objects (which are usually files), called
-pins. We use a local folder board to save our pins.
+A *pins* board stores named objects (which are usually files), called pins. We use a local folder board to save our pins.
 
-We will write two versions of the `health_wellbeing` pin.
-The first contains all 29 studies, with the data source and hash as metadata. The second contains the 18 general-population studies.  
+We will write two versions of the `health_wellbeing` pin. The first contains all 29 studies, with the data source and hash as metadata. The second contains the 18 general-population studies.
 
 ```{r health-versioning-board-load-data, include = TRUE, echo = TRUE, message = FALSE, warning = FALSE, cache = FALSE, output = TRUE, eval = TRUE}
 withr::with_dir(
@@ -102,9 +97,7 @@ data_board <- board_folder(
 pin_versions(data_board, "health_wellbeing")
 ```
 
-The script also recorded which identifier belongs to which dataset (the `version` column).
-We retrieve the subset's metadata and the full dataset by those
-identifiers.
+The script also recorded which identifier belongs to which dataset (the `version` column). We retrieve the subset's metadata and the full dataset by those identifiers.
 
 ```{r health-versioning-read-full, include = TRUE, echo = TRUE, message = FALSE, warning = FALSE, cache = FALSE, output = TRUE, eval = TRUE}
 versions <- read.csv(
@@ -127,13 +120,11 @@ pin_meta(data_board, "health_wellbeing", version = general_version)$user[
 ]
 ```
 
-A version identifier names a stored object within this board. It is read from the exact full version, and its metadata
-records the filter and that parent version. 
+A version identifier names a stored object within this board. It is read from the exact full version, and its metadata records the filter and that parent version.
 
 ## Store model versions with vetiver
 
-We have assessed whether our dataset adheres to FAIR principles and we have also versioned it. We can next do some statistical modelling. Typically, we might want to use a mixed-effects model to perform a meta-analysis, but for the purposes of this demonstration we shall fit a linear regression model of Fisher z (`atanh(cor)`) against log sample
-size, then store it with *vetiver*.  
+We have assessed whether our dataset adheres to FAIR principles and we have also versioned it. We can next do some statistical modelling. Typically, we might want to use a mixed-effects model to perform a meta-analysis, but for the purposes of this demonstration we shall fit a linear regression model of Fisher z (`atanh(cor)`) against log sample size, then store it with *vetiver*.
 
 We will first process the data.
 
@@ -159,8 +150,7 @@ v_model <- vetiver_model(lm_model, model_name = "health_wellbeing_lm")
 vetiver_pin_write(board, v_model)
 ```
 
-We will next reload the model from a `vetiver` pin. Its input prototype lists the columns required for prediction. Its
-metadata records the training data version and hash.
+We will next reload the model from a `vetiver` pin. Its input prototype lists the columns required for prediction. Its metadata records the training data version and hash.
 
 ```{r health-vetiver-read, echo = TRUE, message = FALSE, warning = FALSE, eval = TRUE}
 version_file <- here::here(workshop_dir, "predictive-model-version.txt")
@@ -183,10 +173,9 @@ We can save and reload both data and models, which we treat as versioned artifac
 
 ## Checkpoint {#versioning-checkpoint}
 
-Next, you will build and run the analysis yourself.
-[Build and execute a targets meta-analysis pipeline](05_targets.qmd)
+Next, you will build and run the analysis yourself. [Build and execute a targets meta-analysis pipeline](05_targets.qmd)
 
 ## Further reading
 
-- Storing and retrieving versions with pins [@pins-docs].
-- Versioning models with vetiver [@vetiver-pin-write].
+-   Storing and retrieving versions with pins [@pins-docs].
+-   Versioning models with vetiver [@vetiver-pin-write].

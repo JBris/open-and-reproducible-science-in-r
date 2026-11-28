@@ -10,21 +10,12 @@ execute:
 
 ## Introduction
 
-In this activity, reproduce the summary in your prepared
-environment, then change a model setting and predict which targets
-will run. Continue with your completed `workspace/_targets.R` and
-`workspace/report.qmd`, starting from the full dataset and REML.
+In this activity, reproduce the summary in your prepared environment, then change a model setting and predict which targets will run. Continue with your completed `workspace/_targets.R` and `workspace/report.qmd`, starting from the full dataset and REML.
 
-::: {.callout-tip}
+::: callout-tip
 ## Get back on track {#recover-reproduce}
 
-Run this from the project root if you need to rebuild
-the starting summary or repeat the exercise after changing the dataset
-or estimator. Recovery selects the full 29-study dataset, backs up your
-working pipeline in `workspace/`, and runs the reference pipeline with
-REML. If you lost your report, copy your saved `report.qmd` back into
-`workspace/` or complete the
-[Quarto report exercise](06_quarto.qmd) before continuing.
+Run this from the project root if you need to rebuild the starting summary or repeat the exercise after changing the dataset or estimator. Recovery selects the full 29-study dataset, backs up your working pipeline in `workspace/`, and runs the reference pipeline with REML. If you lost your report, copy your saved `report.qmd` back into `workspace/` or complete the [Quarto report exercise](06_quarto.qmd) before continuing.
 
 ``` r
 withr::with_dir(
@@ -36,7 +27,7 @@ withr::with_dir(
 
 ## Step 1: rebuild from your selected input
 
-Compare your current `meta-summary.csv` file with a new rebuild in the same environment and with the same local board by re-running the targets pipeline. 
+Compare your current `meta-summary.csv` file with a new rebuild in the same environment and with the same local board by re-running the targets pipeline.
 
 The `identical()` function will compare the new summary with the old.
 
@@ -59,13 +50,11 @@ targets::tar_make(script = pipeline_script, store = pipeline_store)
 identical(before, read.csv(summary_path))
 ```
 
-Expect `TRUE`, meaning that the two `meta-summary.csv` files (the original and new file) are identical. `tar_invalidate()` reruns the analysis and reuses the matching input and model pins. 
+Expect `TRUE`, meaning that the two `meta-summary.csv` files (the original and new file) are identical. `tar_invalidate()` reruns the analysis and reuses the matching input and model pins.
 
 ## Step 2: make a change and predict the rebuild
 
-In `workspace/_targets.R`, find the `fit` target.
-Change `method.tau = "REML"` to `method.tau = "DL"` and save the file.
-The alternative estimator is called DerSimonian–Laird.
+In `workspace/_targets.R`, find the `fit` target. Change `method.tau = "REML"` to `method.tau = "DL"` and save the file. The alternative estimator is called DerSimonian–Laird.
 
 ```{r health-edit-targets-pipeline, eval = FALSE}
 file.edit(pipeline_script)
@@ -90,7 +79,7 @@ The input checks and predictive model branch remain up to date. Both pooled esti
 
 ## Step 3: update the report
 
-Run `render_workshop_report()` and reload `workspace/report.html`. The methods section now names the DerSimonian–Laird estimator. 
+Run `render_workshop_report()` and reload `workspace/report.html`. The methods section now names the DerSimonian–Laird estimator.
 
 ```{r health-report-render, eval = FALSE}
 render_workshop_report()
@@ -101,9 +90,7 @@ browseURL(
 
 ## Checkpoint {#modify-checkpoint}
 
-You reproduced the starting summary, saw a selective rebuild after an
-estimator change, and rendered a report for the updated analysis.
-[GitHub releases, Zenodo and archiving](08_archiving.qmd)
+You reproduced the starting summary, saw a selective rebuild after an estimator change, and rendered a report for the updated analysis. [GitHub releases, Zenodo and archiving](08_archiving.qmd)
 
 ## Further reading
 

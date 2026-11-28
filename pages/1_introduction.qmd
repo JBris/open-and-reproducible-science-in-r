@@ -29,7 +29,7 @@ By the end of the workshop, participants should be able to:
 ## Programme {#intro-programme}
 
 | Time | Duration | Activity | Format |
-| --- | --- | --- | --- |
+|----|----|----|----|
 | 0–10 min | 10 min | [Introduction, reproducibility principles, Git and GitHub](workshop/01_open_science.qmd) | Conceptual and hands-on |
 | 10–20 min | 10 min | [Computational reproducibility: renv, Docker and Binder](workshop/02_environments.qmd) | Demonstration |
 | 20–28 min | 8 min | [FAIR data documentation and assessment: dataspice and rfair](workshop/03_data_documentation.qmd) | Demonstration |
@@ -39,7 +39,7 @@ By the end of the workshop, participants should be able to:
 | 65–75 min | 10 min | [Modify the analysis and reproduce the results](workshop/07_modify_and_reproduce.qmd) | Hands-on |
 | 75–82 min | 7 min | [GitHub releases, Zenodo and archiving](workshop/08_archiving.qmd) | Conceptual |
 | 82–90 min | 8 min | [Questions and discussion](workshop/09_discussion.qmd) | Interactive |
-| **Total** | **90 min** | | |
+| **Total** | **90 min** |  |  |
 
 ## Supplementary exercise
 
