@@ -1,14 +1,14 @@
 ---
 title: "Introduction"
 subtitle: "Open and Reproducible Science in R"
-editor: visual
+editor: source
 author:
   - name: "James Bristow"
     affiliation: "Massey University"
   - name: "Hana Liang"
     affiliation: "Bioeconomy Science Institute"
 editor_options:
-  chunk_output_type: console
+  chunk_output_type: inline
 ---
 
 ## About the workshop

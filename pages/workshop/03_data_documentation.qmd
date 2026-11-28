@@ -1,13 +1,13 @@
 ---
 title: "FAIR data documentation and assessment"
 subtitle: "Demonstration · dataspice and rfair"
-editor: visual
+editor: source
 link-citations: true
 execute:
   warning: false
   message: false
 editor_options:
-  chunk_output_type: console
+  chunk_output_type: inline
 ---
 
 ## What would a collaborator need?

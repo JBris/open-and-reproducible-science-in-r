@@ -1,13 +1,13 @@
 ---
 title: "Build and execute a targets meta-analysis pipeline"
 subtitle: "Hands-on · targets"
-editor: visual
+editor: source
 link-citations: true
 execute:
   warning: false
   message: false
 editor_options:
-  chunk_output_type: console
+  chunk_output_type: inline
 ---
 
 ## Introduction
