@@ -132,7 +132,7 @@ pipeline_template <- here::here(
 pipeline_script <- here::here("workspace", "_targets.R")
 pipeline_store <- here::here(workshop_dir, "_targets")
 
-dir.create("workspace", showWarnings = FALSE)
+dir.create(here::here("workspace"), showWarnings = FALSE)
 if (!file.exists(pipeline_script)) {
   file.copy(pipeline_template, pipeline_script)
 }
