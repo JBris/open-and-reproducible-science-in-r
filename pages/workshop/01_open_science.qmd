@@ -3,6 +3,8 @@ title: "Introduction, reproducibility principles, Git and GitHub"
 subtitle: "Conceptual and hands-on"
 editor: visual
 engine: knitr
+editor_options:
+  chunk_output_type: console
 ---
 
 ## Learning objectives
