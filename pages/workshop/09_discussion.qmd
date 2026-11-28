@@ -1,10 +1,10 @@
 ---
 title: "Questions and discussion"
 subtitle: "Interactive"
-editor: visual
+editor: source
 link-citations: true
 editor_options:
-  chunk_output_type: console
+  chunk_output_type: inline
 ---
 
 ## Introduction

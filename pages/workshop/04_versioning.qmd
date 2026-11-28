@@ -1,13 +1,13 @@
 ---
 title: "Data and model versioning"
 subtitle: "Demonstration · pins and vetiver"
-editor: visual
+editor: source
 link-citations: true
 execute:
   warning: false
   message: false
 editor_options:
-  chunk_output_type: console
+  chunk_output_type: inline
 ---
 
 ## Introduction

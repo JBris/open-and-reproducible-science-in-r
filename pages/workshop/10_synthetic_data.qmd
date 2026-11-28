@@ -1,13 +1,13 @@
 ---
 title: "Supplementary exercise: synthetic data with synthpop"
 subtitle: "After the workshop · synthpop"
-editor: visual
+editor: source
 link-citations: true
 execute:
   warning: false
   message: false
 editor_options:
-  chunk_output_type: console
+  chunk_output_type: inline
 ---
 
 ## Introduction

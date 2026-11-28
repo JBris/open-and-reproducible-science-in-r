@@ -101,7 +101,7 @@ format:
     geometry:
       - margin=1in
 
-editor: visual
+editor: source
 
 execute:
   eval: false

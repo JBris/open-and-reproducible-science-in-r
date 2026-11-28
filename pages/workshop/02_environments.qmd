@@ -1,9 +1,9 @@
 ---
 title: "Computational reproducibility"
 subtitle: "Demonstration · renv, Docker and Binder"
-editor: visual
+editor: source
 editor_options:
-  chunk_output_type: console
+  chunk_output_type: inline
 ---
 
 ## Learning objectives

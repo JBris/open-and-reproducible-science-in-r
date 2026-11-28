@@ -1,6 +1,7 @@
 ---
 title: "Coordinators"
 subtitle: "Open and Reproducible Science in R"
+editor: source
 author:
   - name: "James Bristow"
     affiliation: "Massey University"
@@ -9,7 +10,7 @@ author:
     affiliation: "Bioeconomy Science Institute"
     orcid: "0009-0008-3342-5028"
 editor_options:
-  chunk_output_type: console
+  chunk_output_type: inline
 ---
 
 ## James Bristow
