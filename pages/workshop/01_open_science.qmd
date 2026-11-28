@@ -15,7 +15,7 @@ You will read the workshop's Git history yourself, then watch the environment, m
 
 A reported result is easier to evaluate when its data, analytical decisions, code, and software environment can be traced. Sharing code helps, but the code also needs identifiable inputs and instructions that work beyond its author's current R session.
 
-In this workshop, **reproducibility** means being able to rerun a documented workflow with its specified inputs and environment. **Open science** also concerns how methods and outputs can be inspected, accessed, and reused. Throughout the session, ask whether another researcher could understand, rerun, audit, trace, reuse, and cite the work. 
+In this workshop, **reproducibility** means being able to rerun a documented workflow with its specified inputs and environment. **Open science** also concerns how methods and outputs can be inspected, accessed, and reused. Throughout the session, ask whether another researcher could understand, rerun, audit, trace, reuse, and cite the work.
 
 ## Our example: health and well-being
 
@@ -40,7 +40,7 @@ We follow this dataset through one connected workflow. The first half opens with
 **Git** records the history of a project's files. **GitHub** hosts Git repositories and adds collaboration tools such as issues, pull requests, and releases.
 
 | Term | Meaning |
-|------------------------------------|------------------------------------|
+|----|----|
 | Commit | A recorded change to one or more files, with a message explaining why |
 | Branch | A line of work that can change without affecting the main version |
 | Remote | A copy of the repository elsewhere, such as on GitHub |
@@ -52,7 +52,7 @@ We follow this dataset through one connected workflow. The first half opens with
 
 The project in your MyBinder session is a copy of the files without their Git history, but Git can read the history of the public repository directly.
 
-1. **Which versions have been released?** List the repository's tags without downloading anything else.
+1.  **Which versions have been released?** List the repository's tags without downloading anything else.
 
 ```{bash git-versions, include = TRUE, echo = TRUE, message = FALSE, warning = FALSE, cache = FALSE, output = TRUE, eval = FALSE}
 url=https://github.com/JBris/open-and-reproducible-science-in-r.git
@@ -61,7 +61,7 @@ git ls-remote --tags --refs "$url"
 
 Each line pairs a commit hash with a version tag. A tag gives one commit a permanent name. We will later cover how Zenodo archives each tagged release with its own DOI.
 
-2. **What changed recently, and why?** Copy the history into a temporary folder. `--filter=blob:none` fetches the commits and the lists of files they changed, but not the file contents, so it takes a few seconds.
+2.  **What changed recently, and why?** Copy the history into a temporary folder. `--filter=blob:none` fetches the commits and the lists of files they changed, but not the file contents, so it takes a few seconds.
 
 ```{bash git-clone, include = TRUE, echo = TRUE, message = FALSE, warning = FALSE, cache = FALSE, output = TRUE, eval = FALSE}
 rm -rf /tmp/workshop-history.git
@@ -71,24 +71,22 @@ git -C /tmp/workshop-history.git log --oneline --no-merges -5
 git -C /tmp/workshop-history.git log --oneline -3 -- pipelines/_targets_health_wellbeing.R
 ```
 
-The first log lists the latest changes, and each message says what
-changed. The second lists only the commits that changed the
-reference pipeline.
+The first log lists the latest changes, and each message says what changed. The second lists only the commits that changed the reference pipeline.
 
-3. **Is the reference pipeline in your session the latest version?** Git identifies each version of a file by a hash of its contents. Compare the copy in your MyBinder project with the one in the latest commit.
+3.  **Is the reference pipeline in your session the latest version?** Git identifies each version of a file by a hash of its contents. Compare the copy in your MyBinder project with the one in the latest commit.
 
 ```{bash git-hash, include = TRUE, echo = TRUE, message = FALSE, warning = FALSE, cache = FALSE, output = TRUE, eval = FALSE}
 git hash-object ${HOME}/pipelines/_targets_health_wellbeing.R
 git -C /tmp/workshop-history.git rev-parse HEAD:pipelines/_targets_health_wellbeing.R
 ```
 
-Matching lines mean identical contents. If they differ, the repository changed after your MyBinder environment was built. This is why a result should cite a specific commit or release rather than "the latest version". 
+Matching lines mean identical contents. If they differ, the repository changed after your MyBinder environment was built. This is why a result should cite a specific commit or release rather than "the latest version".
 
 ## Discuss with a neighbour
 
 Name one thing you would ask for if a collaborator sent you a meta-analysis manuscript for the `HealthWellbeing` dataset. Choose from the data version, variable definitions, analysis settings, code revision, or software environment, and explain why it would matter.
 
-Allow about one minute. 
+Allow about one minute.
 
 ## Checkpoint {#open-science-checkpoint}
 

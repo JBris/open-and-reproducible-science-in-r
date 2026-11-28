@@ -5,13 +5,8 @@ subtitle: "Open and Reproducible Science in R"
 
 ## Workshop inspiration
 
-We acknowledge
-[Olivia Angelin-Bonnet](https://orcid.org/0000-0002-7708-2919),
-[Lindy Guo](https://orcid.org/0000-0002-8666-2173), and
-[Jingjing Zhang](https://orcid.org/0000-0001-8809-3405), all from
-Bioeconomy Science Institute, for inspiration on reproducible workflows in R, and for providing valuable feedback regarding these materials.
+We acknowledge [Olivia Angelin-Bonnet](https://orcid.org/0000-0002-7708-2919), [Lindy Guo](https://orcid.org/0000-0002-8666-2173), and [Jingjing Zhang](https://orcid.org/0000-0001-8809-3405), all from Bioeconomy Science Institute, for inspiration on reproducible workflows in R, and for providing valuable feedback regarding these materials.
 
 ## Reference e-book
 
-*Doing Meta-Analysis with R: A Hands-On Guide* is a reference for these
-materials [@harrer2021].
+*Doing Meta-Analysis with R: A Hands-On Guide* is a reference for these materials [@harrer2021].

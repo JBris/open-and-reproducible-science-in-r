@@ -10,19 +10,13 @@ execute:
 
 ## Introduction
 
-This supplementary exercise is outside the timed programme and takes
-about 15 minutes. 
+This supplementary exercise is outside the timed programme and takes about 15 minutes.
 
-You will generate a synthetic version of the
-`HealthWellbeing` study summaries with *synthpop*, compare it with the
-original, and run the same pooled analysis on both. By the end, you
-should be able to explain what a synthetic dataset lets others test
-and what it cannot establish.
+You will generate a synthetic version of the `HealthWellbeing` study summaries with *synthpop*, compare it with the original, and run the same pooled analysis on both. By the end, you should be able to explain what a synthetic dataset lets others test and what it cannot establish.
 
 ## Prepare the study summaries
 
-We read the full 29-study dataset by its recorded pin version, so the
-exercise starts from the same input as the workshop pipeline.
+We read the full 29-study dataset by its recorded pin version, so the exercise starts from the same input as the workshop pipeline.
 
 ```{r health-synthetic-input, include = TRUE, echo = TRUE, message = FALSE, warning = FALSE, cache = FALSE, output = TRUE, eval = TRUE}
 withr::with_dir(
@@ -61,17 +55,11 @@ original <- data.frame(
 )
 ```
 
-`z` is the Fisher transformation of the correlation, and `log_n`
-is the natural log of the study sample size. The example uses
-study summaries and leaves out the original study labels and country
-column.
+`z` is the Fisher transformation of the correlation, and `log_n` is the natural log of the study sample size. The example uses study summaries and leaves out the original study labels and country column.
 
 ## Generate synthetic study summaries
 
-We use the CART synthesis method with seed 123, so the run can be
-repeated in the same environment. We convert the generated values to
-the original scales and give the new rows synthetic labels. The
-generated sample sizes describe synthetic rows, not real studies.
+We use the CART synthesis method with seed 123, so the run can be repeated in the same environment. We convert the generated values to the original scales and give the new rows synthetic labels. The generated sample sizes describe synthetic rows, not real studies.
 
 ```{r health-synthetic-data, include = TRUE, echo = TRUE, message = FALSE, warning = FALSE, cache = FALSE, output = TRUE, eval = TRUE}
 box::use(synthpop[compare, syn])
@@ -93,15 +81,11 @@ head(synthetic_data)
 compare(synthetic, original)
 ```
 
-Inspect the distributions of `population`, `z`, and `log_n`. The
-comparison describes how closely the two tables resemble each other
-on these variables. For the synthesis methods, see @nowok2016-synthpop and the
-[synthpop documentation](https://www.synthpop.org.uk/).
+Inspect the distributions of `population`, `z`, and `log_n`. The comparison describes how closely the two tables resemble each other on these variables. For the synthesis methods, see @nowok2016-synthpop and the [synthpop documentation](https://www.synthpop.org.uk/).
 
 ## Try it yourself: pool both datasets
 
-Run the workshop's random-effects model on the original and the
-synthetic study summaries, and compare the pooled correlations.
+Run the workshop's random-effects model on the original and the synthetic study summaries, and compare the pooled correlations.
 
 ```{r health-synthetic-pool, include = TRUE, echo = TRUE, message = FALSE, warning = FALSE, cache = FALSE, output = TRUE, eval = TRUE}
 box::use(meta[metacor])
@@ -135,31 +119,21 @@ round(
 )
 ```
 
-The above code runs on the synthetic table, so a reader
-without access to restricted data could test that the workflow
-works. A close match would not verify the original finding, and a difference would not refute it.
+The above code runs on the synthetic table, so a reader without access to restricted data could test that the workflow works. A close match would not verify the original finding, and a difference would not refute it.
 
 ## Limits on interpretation and sharing
 
-Ordinary synthesis with *synthpop* is not a differential privacy guarantee. A privacy claim
-requires a validated mechanism and privacy accounting
-[@near2021-synthetic-data]. 
+Ordinary synthesis with *synthpop* is not a differential privacy guarantee. A privacy claim requires a validated mechanism and privacy accounting [@near2021-synthetic-data].
 
-Synthetic data also does not confer
-privacy protection on related models, evaluation results, or
-metadata. 
+Synthetic data also does not confer privacy protection on related models, evaluation results, or metadata.
 
 ## Checkpoint {#synthetic-checkpoint}
 
--   You generated 29 synthetic study summaries with labelled synthetic
-    rows and compared their distributions with the original.
--   You ran the same pooled analysis on both tables and can explain
-    why a matching estimate would not verify the original finding.
--   You can explain why synthetic data is not, by itself, a privacy
-    guarantee.
+-   You generated 29 synthetic study summaries with labelled synthetic rows and compared their distributions with the original.
+-   You ran the same pooled analysis on both tables and can explain why a matching estimate would not verify the original finding.
+-   You can explain why synthetic data is not, by itself, a privacy guarantee.
 
 ## Further reading
 
 -   The synthesis methods in *synthpop* [@nowok2016-synthpop].
--   Synthetic data and differential privacy
-    [@near2021-synthetic-data].
+-   Synthetic data and differential privacy [@near2021-synthetic-data].

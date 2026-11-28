@@ -10,27 +10,16 @@ execute:
 
 ## Introduction
 
-In this activity, you complete and run a *targets* pipeline
-that reads the selected `HealthWellbeing` version, pools the study
-correlations, and writes a summary for the report. 
+In this activity, you complete and run a *targets* pipeline that reads the selected `HealthWellbeing` version, pools the study correlations, and writes a summary for the report.
 
-**The pipeline is
-partially completed: you fill in two short gaps rather than writing it
-from scratch. By the end, you should be able to trace the summary back
-to its input and explain which steps targets reruns, and why.**
+**The pipeline is partially completed: you fill in two short gaps rather than writing it from scratch. By the end, you should be able to trace the summary back to its input and explain which steps targets reruns, and why.**
 
-Work in your MyBinder session, after preparing
-the dataset versions. If you fall behind, the **Get back on track** step
-below restores a working pipeline so you can continue.
-[Prepare the dataset versions](00_preparation.qmd#preparation-data)
+Work in your MyBinder session, after preparing the dataset versions. If you fall behind, the **Get back on track** step below restores a working pipeline so you can continue. [Prepare the dataset versions](00_preparation.qmd#preparation-data)
 
-::: {.callout-tip}
+::: callout-tip
 ## Get back on track {#get-back-on-track}
 
-If you arrived late, lost your session, or broke a working file, run this
-from the project root in the **R Console**. It selects the full dataset,
-backs up your working pipeline in `workspace/`, then restores and runs
-the reference pipeline.
+If you arrived late, lost your session, or broke a working file, run this from the project root in the **R Console**. It selects the full dataset, backs up your working pipeline in `workspace/`, then restores and runs the reference pipeline.
 
 ``` r
 withr::with_dir(
@@ -39,31 +28,25 @@ withr::with_dir(
 )
 ```
 
-After recovery, run Step 1 to set the paths and then skip to
-[Step 4](#check-dependencies). You can also go straight to the
-[Quarto report exercise](06_quarto.qmd#step-1-copy-and-render-the-template).
+After recovery, run Step 1 to set the paths and then skip to [Step 4](#check-dependencies). You can also go straight to the [Quarto report exercise](06_quarto.qmd#step-1-copy-and-render-the-template).
 :::
 
 ## The pipeline at a glance
 
-A *target* is one named step whose result *targets* stores and
-tracks. When a target's code mentions another target by name, it
-depends on that target. The analysis has four stages:
+A *target* is one named step whose result *targets* stores and tracks. When a target's code mentions another target by name, it depends on that target. The analysis has four stages:
 
 ``` text
 select input -> check studies -> fit meta-analysis -> write summary
 ```
 
 | Stage | Numbered steps in the script | Targets | Your gap |
-| --- | --- | --- | --- |
+|----|----|----|----|
 | Select input | 1–3 | `version_file`, `data_version`, `dataset_file` | None |
 | Check studies | 4 | `studies` | None |
 | Fit meta-analysis | 5 | `fit` | TODO 1 connects `studies` to `fit` |
 | Write summary | 6–7 | `result`, `summary_file` | TODO 2 writes the summary file |
 
-The checked studies also feed a second output: the linear regression predictive model
-from the versioning demonstration. The summary records that model's
-version.
+The checked studies also feed a second output: the linear regression predictive model from the versioning demonstration. The summary records that model's version.
 
 ``` text
 check studies -> train and pin predictive model -> model version in the summary
@@ -79,35 +62,16 @@ studies, data_provenance, data_version -> predictive_model -> model_pin_files ->
 fit, data_provenance, data_version, model_version, pipeline_file -> result -> summary_file
 ```
 
-`version_file`, `dataset_file`, and `summary_file` are file targets:
-*targets* tracks the contents of the selection file, the pinned RDS
-file, and the summary CSV. `pipeline_file` tracks the analysis script and
-its checksum.
+`version_file`, `dataset_file`, and `summary_file` are file targets: *targets* tracks the contents of the selection file, the pinned RDS file, and the summary CSV. `pipeline_file` tracks the analysis script and its checksum.
 :::
 
-The model uses the raw Pearson correlations and study sample sizes.
-*meta* transforms each correlation to Fisher's z scale and pools the
-effects with a random-effects model. We use restricted maximum
-likelihood (REML) to estimate between-study variance and the
-Hartung–Knapp method for the 95% confidence interval of the pooled
-correlation. The summary converts the estimate and limits back to the
-correlation scale. It also records between-study heterogeneity and a
-95% prediction interval, which the report lesson explains.
+The model uses the raw Pearson correlations and study sample sizes. *meta* transforms each correlation to Fisher's z scale and pools the effects with a random-effects model. We use restricted maximum likelihood (REML) to estimate between-study variance and the Hartung–Knapp method for the 95% confidence interval of the pooled correlation. The summary converts the estimate and limits back to the correlation scale. It also records between-study heterogeneity and a 95% prediction interval, which the report lesson explains.
 
-This model treats study summaries as independent and assumes their
-correlations address a comparable association. Differences in
-populations, measures, and sampling limit interpretation. This is a
-worked example of pooling reported effects from the supplied studies
-[@harrer2021, sec. 4.2.4].
+This model treats study summaries as independent and assumes their correlations address a comparable association. Differences in populations, measures, and sampling limit interpretation. This is a worked example of pooling reported effects from the supplied studies [@harrer2021, sec. 4.2.4].
 
 ## Step 1: copy the workbook pipeline
 
-Run this code. It loads the
-*targets* functions and copies the partially completed template to
-`workspace/_targets.R`, your own working copy. The copy is only made
-if it does not exist yet, so rerunning the chunk keeps your edits.
-Git ignores the `workspace/` folder, so the supplied template stays
-unchanged.
+Run this code. It loads the *targets* functions and copies the partially completed template to `workspace/_targets.R`, your own working copy. The copy is only made if it does not exist yet, so rerunning the chunk keeps your edits. Git ignores the `workspace/` folder, so the supplied template stays unchanged.
 
 ```{r health-targets-setup, include = TRUE, echo = TRUE, message = FALSE, warning = FALSE, cache = FALSE, output = TRUE, eval = TRUE}
 withr::with_dir(
@@ -141,9 +105,7 @@ if (!file.exists(pipeline_script)) {
 
 ## Step 2: run the pipeline before completing it
 
-Open `workspace/_targets.R` in RStudio and
-read the numbered steps. Then draw the dependency graph and
-try to run the pipeline.
+Open `workspace/_targets.R` in RStudio and read the numbered steps. Then draw the dependency graph and try to run the pipeline.
 
 ```{r health-targets-first-run, include = TRUE, echo = TRUE, eval = FALSE}
 tar_visnetwork(
@@ -155,19 +117,16 @@ tar_visnetwork(
 tar_make(script = pipeline_script, store = pipeline_store)
 ```
 
-Nothing connects `result` to `summary_file` and the `fit` step has thrown an error. The run stops at a TODO placeholder. 
+Nothing connects `result` to `summary_file` and the `fit` step has thrown an error. The run stops at a TODO placeholder.
 
 ## Step 3: complete the two gaps
 
 Edit `workspace/_targets.R` and save it.
 
--   **TODO 1**, in step 5: replace `stop(...)` in `data = stop(...)`
-    with the name of the target that holds the checked study
-    summaries.
--   **TODO 2**, in step 7: replace the `stop(...)` line with two lines
-    that write `result` to `path` and then return `path`.
+-   **TODO 1**, in step 5: replace `stop(...)` in `data = stop(...)` with the name of the target that holds the checked study summaries.
+-   **TODO 2**, in step 7: replace the `stop(...)` line with two lines that write `result` to `path` and then return `path`.
 
-Allow up to five minutes. 
+Allow up to five minutes.
 
 ```{r health-targets-edit-file, include = TRUE, echo = TRUE, eval = FALSE}
 file.edit(
@@ -182,8 +141,7 @@ file.edit(
       data = studies,
 ```
 
-Mentioning `studies` makes `fit` depend on it, so the graph gains an
-arrow from `studies` to `fit`.
+Mentioning `studies` makes `fit` depend on it, so the graph gains an arrow from `studies` to `fit`.
 :::
 
 ::: {.callout-tip collapse="true"}
@@ -194,8 +152,7 @@ arrow from `studies` to `fit`.
       path
 ```
 
-A file target returns the path of the file it wrote. *targets* then
-tracks the file's contents and rebuilds it if the file changes.
+A file target returns the path of the file it wrote. *targets* then tracks the file's contents and rebuilds it if the file changes.
 :::
 
 ## Step 4: inspect the graph and run the pipeline {#check-dependencies}
@@ -218,15 +175,11 @@ tar_visnetwork(
 )
 ```
 
-On the first complete run, targets with new or changed inputs report that they completed.
-*targets* saves every result in the pipeline store, here
-`outputs/health-wellbeing/_targets`, and `tar_read()` loads a saved
-result without rerunning anything.
+On the first complete run, targets with new or changed inputs report that they completed. *targets* saves every result in the pipeline store, here `outputs/health-wellbeing/_targets`, and `tar_read()` loads a saved result without rerunning anything.
 
 ## Step 5: run it again
 
-Run the pipeline a second time and ask which
-targets are outdated.
+Run the pipeline a second time and ask which targets are outdated.
 
 ```{r health-targets-rerun, include = TRUE, echo = TRUE, message = FALSE, warning = FALSE, cache = FALSE, output = TRUE, eval = FALSE}
 tar_make(script = pipeline_script, store = pipeline_store)
@@ -238,8 +191,7 @@ tar_visnetwork(
 )
 ```
 
-Nothing runs, and no target is outdated. *targets* reruns a step only
-when its code, its upstream targets, or its tracked files change.
+Nothing runs, and no target is outdated. *targets* reruns a step only when its code, its upstream targets, or its tracked files change.
 
 ## Checkpoint {#targets-checkpoint}
 
@@ -259,8 +211,7 @@ read.csv(here::here(
     ) 
 ```
 
-Next, you will write a report that reads this summary.
-[Create and render a reproducible Quarto report](06_quarto.qmd)
+Next, you will write a report that reads this summary. [Create and render a reproducible Quarto report](06_quarto.qmd)
 
 ## Further reading
 

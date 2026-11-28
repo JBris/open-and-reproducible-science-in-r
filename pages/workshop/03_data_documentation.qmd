@@ -13,7 +13,7 @@ execute:
 We use the **FAIR** principles to document the `HealthWellbeing` teaching snapshot and assess what software can discover about it. The table gives one question to ask for each principle [@gofair-principles].
 
 | Principle | Ask | Example for this dataset |
-|------------------------|------------------------|------------------------|
+|----|----|----|
 | **Findable** | Can someone locate and identify it? | A named record with a stable identifier and searchable metadata. |
 | **Accessible** | How can someone retrieve it, and on what terms? | A working download link with a statement of the access terms, or clear instructions for requesting access. |
 | **Interoperable** | Can people and software interpret its structure? | Use shared metadata terms such as Schema.org and describe the variables and their units. |
