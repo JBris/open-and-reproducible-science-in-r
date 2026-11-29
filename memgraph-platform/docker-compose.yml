@@ -1,6 +1,6 @@
 services:
   memgraph:
-    image: memgraph/memgraph-mage:latest
+    image: memgraph/memgraph-mage:3.14.0
     container_name: memgraph-mage
     pull_policy: always
     ports:
@@ -9,7 +9,7 @@ services:
     command: ["--log-level=TRACE"]
 
   lab:
-    image: memgraph/lab:latest
+    image: memgraph/lab:3.14.3
     container_name: memgraph-lab
     pull_policy: always
     ports:
@@ -21,7 +21,7 @@ services:
       - QUICK_CONNECT_MG_PORT=7687
 
   mcp:
-    image: memgraph/mcp-memgraph:latest
+    image: memgraph/mcp-memgraph:0.4.2
     depends_on:
       - memgraph
     environment:
