@@ -138,7 +138,7 @@ sessionInfo()
 
 ## Checkpoint {#environments-checkpoint}
 
-**Takeaway:** a documented environment supports reproducibility, and a successful rerun supplies evidence. Next, we document the dataset itself. [FAIR data documentation and assessment](03_data_documentation.qmd)
+**Takeaway:** a documented environment supports reproducibility, and a successful rerun supplies evidence. Next, we document the dataset itself. [FAIR data documentation and assessment](03_data_documentation.qmd#create-fair-metadata)
 
 ## Further reading
 

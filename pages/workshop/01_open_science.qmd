@@ -11,7 +11,7 @@ editor_options:
 
 By the end of this opening, you should be able to state the research question, identify the unit represented by a row of data, describe what another researcher would need to retrace a result, and explain how Git and GitHub record, review, and share changes.
 
-You will read the workshop's Git history yourself, then watch the environment, metadata, versioning, and archiving demonstrations. In the hands-on segment you will complete and run the pipeline and revise its report. If you arrive late, finish [preparation](00_preparation.qmd) during the demonstrations.
+You will read the workshop's Git history yourself, then watch the environment, metadata, versioning, and archiving demonstrations. In the hands-on segment you will complete and run the pipeline and revise its report. If you arrive late, finish [preparation](00_preparation.qmd#choose-your-computing-environment) during the demonstrations.
 
 ## Why this matters
 
@@ -92,7 +92,7 @@ Allow about one minute.
 
 ## Checkpoint {#open-science-checkpoint}
 
-**Takeaway:** keep a traceable connection between the input, the decisions, and the output. Next, we record the [computational environment](02_environments.qmd).
+**Takeaway:** keep a traceable connection between the input, the decisions, and the output. Next, we record the [computational environment](02_environments.qmd#inspect-the-r-environment).
 
 ## Further reading
 

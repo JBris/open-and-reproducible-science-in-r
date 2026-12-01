@@ -10,7 +10,11 @@ editor_options:
   chunk_output_type: inline
 ---
 
-## Introduction
+```{=html}
+<span id="introduction"></span>
+```
+
+## Introduction {#targets-introduction}
 
 In this activity, you complete and run a *targets* pipeline that reads the selected `HealthWellbeing` version, pools the study correlations, and writes a summary for the report.
 
@@ -212,7 +216,7 @@ read.csv(here::here(
     ) 
 ```
 
-Next, you will write a report that reads this summary. [Create and render a reproducible Quarto report](06_quarto.qmd)
+Next, you will write a report that reads this summary. [Create and render a reproducible Quarto report](06_quarto.qmd#step-1-copy-and-render-the-template)
 
 ## Further reading
 

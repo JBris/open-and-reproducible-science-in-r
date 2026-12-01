@@ -18,7 +18,7 @@ full dataset and the REML analysis from the pipeline lesson.
 
 If the summary or selection file is missing, or you need to restore
 the full-data REML run, open the
-[pipeline lesson](05_targets.qmd#introduction) and follow its
+[pipeline lesson](05_targets.qmd#targets-introduction) and follow its
 **Get back on track** instructions. If you already rendered a report,
 render it again so it uses the rebuilt summary.
 :::
@@ -173,7 +173,7 @@ In brief, our statistical results can differ from a reference when the method fo
 You can use the test report to explain why the DL run passes the
 consistency checks and differs from the REML reference. Next, decide
 which materials a colleague would need to rerun and check the analysis.
-[GitHub releases, Zenodo and archiving](08_archiving.qmd)
+[GitHub releases, Zenodo and archiving](08_archiving.qmd#decide-what-to-archive)
 
 ## Further reading
 

@@ -33,15 +33,15 @@ By the end of the workshop, participants should be able to:
 
 | Time | Duration | Activity | Format |
 |----|----|----|----|
-| 0–10 min | 10 min | [Introduction, reproducibility principles, Git and GitHub](workshop/01_open_science.qmd) | Conceptual and hands-on |
-| 10–20 min | 10 min | [Computational reproducibility: renv, Docker and Binder](workshop/02_environments.qmd) | Demonstration |
-| 20–28 min | 8 min | [FAIR data documentation and assessment: dataspice and rfair](workshop/03_data_documentation.qmd) | Demonstration |
-| 28–35 min | 7 min | [Data and model versioning: pins and vetiver](workshop/04_versioning.qmd) | Demonstration |
-| 35–50 min | 15 min | [Build and execute a targets meta-analysis pipeline](workshop/05_targets.qmd) | Hands-on |
-| 50–65 min | 15 min | [Create and render a reproducible Quarto report](workshop/06_quarto.qmd) | Hands-on |
-| 65–75 min | 10 min | [Test the analysis before sharing it](workshop/07_testing.qmd) | Hands-on |
-| 75–82 min | 7 min | [GitHub releases, Zenodo and archiving](workshop/08_archiving.qmd) | Conceptual |
-| 82–90 min | 8 min | [Questions and discussion](workshop/09_discussion.qmd) | Interactive |
+| 0–10 min | 10 min | [Introduction, reproducibility principles, Git and GitHub](workshop/01_open_science.qmd#our-example-health-and-well-being) | Conceptual and hands-on |
+| 10–20 min | 10 min | [Computational reproducibility: renv, Docker and Binder](workshop/02_environments.qmd#inspect-the-r-environment) | Demonstration |
+| 20–28 min | 8 min | [FAIR data documentation and assessment: dataspice and rfair](workshop/03_data_documentation.qmd#create-fair-metadata) | Demonstration |
+| 28–35 min | 7 min | [Data and model versioning: pins and vetiver](workshop/04_versioning.qmd#store-dataset-versions-with-pins) | Demonstration |
+| 35–50 min | 15 min | [Build and execute a targets meta-analysis pipeline](workshop/05_targets.qmd#the-pipeline-at-a-glance) | Hands-on |
+| 50–65 min | 15 min | [Create and render a reproducible Quarto report](workshop/06_quarto.qmd#step-1-copy-and-render-the-template) | Hands-on |
+| 65–75 min | 10 min | [Test the analysis before sharing it](workshop/07_testing.qmd#step-1-copy-the-test-file) | Hands-on |
+| 75–82 min | 7 min | [GitHub releases, Zenodo and archiving](workshop/08_archiving.qmd#decide-what-to-archive) | Conceptual |
+| 82–90 min | 8 min | [Questions and discussion](workshop/09_discussion.qmd#the-workflow-you-used) | Interactive |
 | **Total** | **90 min** |  |  |
 
 ## Supplementary exercises
@@ -49,9 +49,9 @@ By the end of the workshop, participants should be able to:
 Open science can include restricted-access data. Researchers can document their methods, code, and access conditions while restricting the original observations.
 
 -   Generate synthetic study summaries and investigate what a reader can check
-    with them. [Synthetic data with synthpop](workshop/10_synthetic_data.qmd)
+    with them. [Synthetic data with synthpop](workshop/10_synthetic_data.qmd#prepare-the-study-summaries)
 -   Draft and render a study plan, run the planned analysis and document
-    deviations. [Preregistration with prereg](workshop/11_prereg.qmd)
+    deviations. [Preregistration with prereg](workshop/11_prereg.qmd#prereg-draft)
 
 ## Principles to put into practice {#intro-principles}
 
@@ -69,4 +69,4 @@ We will consider common barriers to these goals, including undocumented dependen
 
 ## Getting started
 
-Some familiarity with R will help you follow the examples. Open the prepared environment, verify the teaching dataset, and prepare the dataset versions before the timed session. [Preparation](workshop/00_preparation.qmd)
+Some familiarity with R will help you follow the examples. Open the prepared environment, verify the teaching dataset, and prepare the dataset versions before the timed session. [Preparation](workshop/00_preparation.qmd#choose-your-computing-environment)

@@ -25,7 +25,7 @@ Each stage recorded something another researcher needs to understand, rerun, or 
 | pins, vetiver | Exact input and predictive model versions | `dataset-versions.csv`, `predictive-model-version.txt`, pin metadata |
 | targets | The steps from input to summary, and their dependencies | `workspace/_targets.R`, `meta-summary.csv` |
 | Quarto | Methods, results, and provenance in one document | `workspace/report.html` |
-| testthat | Checks of the study count, input provenance, statistical consistency, and numerical agreement with the REML reference | [Testing exercise](07_testing.qmd) |
+| testthat | Checks of the study count, input provenance, statistical consistency, and numerical agreement with the REML reference | [Testing exercise](07_testing.qmd#step-1-copy-the-test-file) |
 | GitHub releases, Zenodo | A citable, archived version | Release tag and [concept DOI](https://doi.org/10.5281/zenodo.24342489) |
 
 ## Discussion {#extras-discussion}
@@ -41,12 +41,12 @@ In the remaining time, we can cover any questions or comments.
 
 ## Follow-up resources
 
--   [Supplementary exercise: synthetic data with synthpop](10_synthetic_data.qmd).
--   [Supplementary exercise: preregistration with prereg](11_prereg.qmd).
+-   [Supplementary exercise: synthetic data with synthpop](10_synthetic_data.qmd#prepare-the-study-summaries).
+-   [Supplementary exercise: preregistration with prereg](11_prereg.qmd#prereg-draft).
 -   [Publishing and journal formats with Quarto](06_quarto.qmd#quarto-publishing).
 -   [Archiving your own releases with Zenodo](08_archiving.qmd#zenodo-github-integration).
 -   [Deploying models with vetiver](https://vetiver.posit.co/get-started/deploy.html).
--   The lessons' further reading sections and the [references](../4_references.qmd).
+-   The lessons' further reading sections and the [references](../4_references.qmd#refs).
 
 Questions, issues, and comments after the workshop are welcome in the repository's [GitHub Discussions](https://github.com/JBris/open-and-reproducible-science-in-r/discussions).
 

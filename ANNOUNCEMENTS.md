@@ -30,5 +30,5 @@ We close by working out what to include in a GitHub release and Zenodo
 archive.
 
 You will use public teaching data in a prepared browser session. Allow
-time to follow the [preparation steps](pages/workshop/00_preparation.qmd)
+time to follow the [preparation steps](pages/workshop/00_preparation.qmd#choose-your-computing-environment)
 before the workshop. Basic familiarity with R will help.

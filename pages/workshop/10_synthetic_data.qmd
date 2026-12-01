@@ -140,4 +140,4 @@ Synthetic data also does not confer privacy protection on related models, evalua
 -   The synthesis methods in *synthpop* [@nowok2016-synthpop].
 -   Synthetic data and differential privacy [@near2021-synthetic-data].
 
-Continue with the next [supplementary exercise on preregistration](11_prereg.qmd).
+Continue with the next [supplementary exercise on preregistration](11_prereg.qmd#prereg-draft).
