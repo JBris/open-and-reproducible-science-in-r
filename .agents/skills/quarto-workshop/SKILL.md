@@ -24,8 +24,8 @@ and citations against appropriate sources.
   figure references consistent. Link Markdown references with unique labels
   because PDF rendering combines chapters into one document.
 - The dataspice and rfair, pins and vetiver, targets, and Quarto examples are
-  implemented. synthpop is a supplementary exercise, and differential privacy is
-  not implemented.
+  implemented. The supplementary exercises cover synthetic data with synthpop
+  and preregistration with prereg. Differential privacy remains future work.
 - Preserve fenced code languages and Quarto cell options. Use examples compatible
   with the project's pinned environment; avoid hidden session state and installing
   packages inside lessons.

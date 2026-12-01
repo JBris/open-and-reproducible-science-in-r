@@ -103,13 +103,16 @@ participants follow the examples.
 A branch of the pipeline trains and pins a small regression with `vetiver`
 using the same checked data as the meta-analysis. The report records its
 model version.
-Synthetic study summaries with `synthpop` are a supplementary exercise, mentioned
-briefly in the archiving segment. Synthetic data can help others test a
-workflow. Verifying findings based on original observations requires access to
-them, and privacy claims need evidence about the mechanism and privacy
-accounting.
-[Data and model versioning](pages/workshop/04_versioning.qmd) ·
-[Supplementary synthetic data exercise](pages/workshop/10_synthetic_data.qmd)
+[Data and model versioning](pages/workshop/04_versioning.qmd)
+
+The supplementary exercises are for after the workshop.
+
+- Generate synthetic study summaries with `synthpop` to test that a workflow
+  runs. Verifying findings based on original observations requires access to
+  those observations. Privacy claims need evidence about the mechanism and
+  privacy accounting. [Synthetic data with synthpop](pages/workshop/10_synthetic_data.qmd)
+- Render a preregistration protocol, run the planned meta-analysis and
+  document departures from the plan. [Preregistration with prereg](pages/workshop/11_prereg.qmd)
 
 ## Related workflows and resources
 

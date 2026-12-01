@@ -303,6 +303,12 @@ div.csl-indent {
  <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Supplementary exercise: synthetic data with synthpop</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../../pages/workshop/11_prereg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Supplementary exercise: preregistration with prereg</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -317,43 +323,43 @@ div.csl-indent {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../ANNOUNCEMENTS.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Announcements</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Announcements</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../CODE_OF_CONDUCT.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Contributor Covenant Code of Conduct</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Contributor Covenant Code of Conduct</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../CONTRIBUTING.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Contributing</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Contributing</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../ACCESSIBILITY.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Accessibility</span></span></a>
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Accessibility</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../SECURITY.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Security Policy</span></span></a>
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Security Policy</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../AI_POLICY.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">AI-assisted development policy</span></span></a>
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">AI-assisted development policy</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../CHANGELOG.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Changelog</span></span></a>
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Changelog</span></span></a>
   </div>
 </li>
       </ul>
@@ -492,32 +498,34 @@ div.csl-indent {
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>    scope                version
-1     all 20261201T092317Z-11d00
-2 general 20261201T092317Z-06ae2
+1     all 20261201T102329Z-11d00
+2 general 20261201T102329Z-06ae2
+- One or more packages recorded in the lockfile are not installed.
+- Use `renv::status()` for more details.
 + version_file dispatched
-✔ version_file completed [0ms, 23 B]
+✔ version_file completed [1ms, 23 B]
 + data_version dispatched
-✔ data_version completed [3ms, 75 B]
+✔ data_version completed [1ms, 75 B]
 + dataset_file dispatched
-✔ dataset_file completed [70ms, 931 B]
+✔ dataset_file completed [72ms, 931 B]
 + studies dispatched
-✔ studies completed [5ms, 938 B]
+✔ studies completed [0ms, 938 B]
 + data_provenance dispatched
-✔ data_provenance completed [18ms, 293 B]
+✔ data_provenance completed [4ms, 293 B]
 + predictive_model dispatched
-✔ predictive_model completed [147ms, 2.46 kB]
+✔ predictive_model completed [149ms, 2.47 kB]
 + model_pin_files dispatched
-Creating new version '20261201T092356Z-5259a'
+Creating new version '20261201T102352Z-5259a'
 Writing to pin 'health_wellbeing_lm'
 
 Create a Model Card for your published model
 • Model Cards provide a framework for transparent, responsible reporting
 • Use the vetiver `.Rmd` template as a place to start
 This message is displayed once per session.
-✔ model_pin_files completed [121ms, 2.12 kB]
+✔ model_pin_files completed [37ms, 2.12 kB]
 + model_version dispatched
-✔ model_version completed [3ms, 75 B]
-✔ ended pipeline [801ms, 8 completed, 0 skipped]</code></pre>
+✔ model_version completed [0ms, 75 B]
+✔ ended pipeline [573ms, 8 completed, 0 skipped]</code></pre>
 </div>
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>workshop_dir <span class="ot">&lt;-</span> <span class="fu">workshop_output_dir</span>()</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>data_board <span class="ot">&lt;-</span> <span class="fu">board_folder</span>(</span>
@@ -529,8 +537,8 @@ This message is displayed once per session.
 <pre><code># A tibble: 2 × 3
   version                created             hash 
   &lt;chr&gt;                  &lt;dttm&gt;              &lt;chr&gt;
-1 20261201T092317Z-06ae2 2026-12-01 09:23:17 06ae2
-2 20261201T092317Z-11d00 2026-12-01 09:23:17 11d00</code></pre>
+1 20261201T102329Z-06ae2 2026-12-01 10:23:29 06ae2
+2 20261201T102329Z-11d00 2026-12-01 10:23:29 11d00</code></pre>
 </div>
 </div>
 <p>The script also recorded which identifier belongs to which dataset (the <code>version</code> column). We retrieve the subset’s metadata and the full dataset by those identifiers.</p>
@@ -569,7 +577,7 @@ $filter
 [1] "population == 'general population'"
 
 $parent_version
-[1] "20261201T092317Z-11d00"
+[1] "20261201T102329Z-11d00"
 
 $source_url
 [1] "https://raw.githubusercontent.com/MathiasHarrer/dmetar/38c9b9bb5f85ea49de33e5d2536f6544d5268517/data/HealthWellbeing.rda"</code></pre>
@@ -630,14 +638,14 @@ $source_url
 <span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>      <span class="at">names_to =</span> <span class="st">"field"</span>,</span>
 <span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a>      <span class="at">values_to =</span> <span class="st">"value"</span>,</span>
 <span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a>      <span class="at">values_transform =</span> <span class="fu">list</span>(<span class="at">value =</span> as.character)</span>
-<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a>    ) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a>    )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 6 × 2
   field           value
   &lt;chr&gt;           &lt;chr&gt;
 1 name            health_wellbeing_lm
 2 description     An OLS linear regression model
-3 version         20261201T092356Z-5259a
+3 version         20261201T102352Z-5259a
 4 recipe          Fisher z ~ log(sample size), unweighted
 5 r_version       4.4.1
 6 vetiver_version 0.2.8                                  </code></pre>

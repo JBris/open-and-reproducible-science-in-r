@@ -7,8 +7,9 @@ objectives and examples that match the stated prerequisites. Preserve the
 project's disabled code evaluation unless execution is requested.
 Keep pages reusable across events and put event details in ANNOUNCEMENTS.md.
 Community policy documents live at the repository root. The dataspice and
-rfair, pins and vetiver, targets, and Quarto examples are implemented. synthpop
-is a supplementary exercise; do not present it as a privacy guarantee.
+rfair, pins and vetiver, targets, and Quarto examples are implemented. The
+supplementary exercises cover synthetic data with synthpop and preregistration
+with prereg. Avoid treating synthetic data as a privacy guarantee.
 Edit only assigned files and coordinate navigation or shared styling changes
 with the parent. Validate affected links and render the relevant format when the
 toolchain is available. Return the changes, validation evidence, and limitations.

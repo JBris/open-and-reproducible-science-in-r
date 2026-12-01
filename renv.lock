@@ -1666,6 +1666,17 @@
       "Repository": "RSPM",
       "Hash": "a555924add98c99d2f411e37e7d25e9f"
     },
+    "prereg": {
+      "Package": "prereg",
+      "Version": "0.6.0",
+      "Source": "Repository",
+      "Repository": "CRAN",
+      "Requirements": [
+        "R",
+        "rmarkdown"
+      ],
+      "Hash": "067f9c808e9beed351ceb96dc09b60f0"
+    },
     "prettyunits": {
       "Package": "prettyunits",
       "Version": "1.2.0",
@@ -2010,7 +2021,7 @@
     },
     "sass": {
       "Package": "sass",
-      "Version": "0.4.10",
+      "Version": "0.5.0",
       "Source": "Repository",
       "Repository": "CRAN",
       "Requirements": [
@@ -2020,7 +2031,7 @@
         "rappdirs",
         "rlang"
       ],
-      "Hash": "3fb78d066fb92299b1d13f6a7c9a90a8"
+      "Hash": "f881d98ef4a1278a9469500364873a4f"
     },
     "scales": {
       "Package": "scales",
@@ -2346,13 +2357,13 @@
     },
     "tinytex": {
       "Package": "tinytex",
-      "Version": "0.61",
+      "Version": "0.62",
       "Source": "Repository",
       "Repository": "CRAN",
       "Requirements": [
         "xfun"
       ],
-      "Hash": "e98513b92c1ef46d465f869ab27cf6d7"
+      "Hash": "6ca7bfbd48e5915c0e3c685650f6301d"
     },
     "truncnorm": {
       "Package": "truncnorm",
@@ -2526,16 +2537,13 @@
     },
     "xfun": {
       "Package": "xfun",
-      "Version": "0.62",
+      "Version": "0.63",
       "Source": "Repository",
       "Repository": "CRAN",
       "Requirements": [
-        "R",
-        "grDevices",
-        "stats",
-        "tools"
+        "R"
       ],
-      "Hash": "e256b55cc3f8a8f4b1691f9a9663ab4c"
+      "Hash": "3ea732c1d47a05e07046445ccf5e28a7"
     },
     "xml2": {
       "Package": "xml2",

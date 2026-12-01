@@ -64,6 +64,7 @@ book:
     - part: "Supplementary exercises"
       chapters:
         - pages/workshop/10_synthetic_data.qmd
+        - pages/workshop/11_prereg.qmd
     - part: "Communications and Community"
       chapters:
         - ANNOUNCEMENTS.md

@@ -1,0 +1,49 @@
+---
+title: "Health and well-being across studies"
+shorttitle: "HealthWellbeing teaching protocol"
+author:
+  - name: "Workshop teaching example"
+output:
+  prereg::prereg_pdf:
+    latex_engine: lualatex
+---
+
+# Study question and hypothesis
+
+What is the average association between health and subjective well-being across
+the studies in the HealthWellbeing teaching snapshot? The primary hypothesis is
+that the average correlation differs from zero. Report the estimate and
+two-sided 95% confidence interval. An interval that excludes zero provides
+evidence of an association under the model assumptions.
+
+# Data and eligibility
+
+This is a hypothetical replication protocol for a worked example. The snapshot
+and published findings were already available when the teaching plan was
+written. The practice analysis demonstrates how to follow a plan with existing
+data.
+
+Use `data/raw/healthwellbeing.rda` with MD5
+`0d74964b0b7168379a2b015cb648b326`. Analyse the full snapshot, one independent
+study summary per row. Use the reported Pearson correlation and its sample size
+from every eligible study. Require unique study labels, finite correlations
+strictly between -1 and 1, and integer sample sizes greater than three. Stop and
+document missing, invalid or duplicate records before proceeding. The fixed
+snapshot contains 29 studies. There is no new search, recruitment or optional
+stopping.
+
+# Analysis and reporting
+
+Transform Pearson correlations to Fisher's z and fit a random-effects
+meta-analysis. Estimate between-study variance by restricted maximum likelihood
+(REML) and use the Hartung--Knapp method for a 95% confidence interval. Back
+transform the pooled estimate and confidence limits to the correlation scale.
+Also report the number of studies, between-study variance, I-squared and the 95%
+prediction interval. Interpret the estimate as an association and consider
+whether the studies represent comparable effects.
+
+Use `pipelines/_targets_health_wellbeing.R` for the analysis and preserve the
+data pin version, source checksum, software versions and results. Report
+subgroup analyses and alternative estimators as exploratory if they are added
+after the plan is fixed. Document any departures in the analysis report,
+including what changed, why and when the decision was made.
