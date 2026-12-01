@@ -98,9 +98,9 @@ roles in TOML files, and deterministic lifecycle checks in hooks. Add concrete
 behavior tests when extending hook logic. Keep model selection, credentials,
 machine paths, and repository trust in user or managed configuration.
 
-Keep the lesson pages reusable across events and the teaching plan under
-`draft/` out of the rendered site. Root community documents are published pages;
-GitHub workflows and issue/PR templates keep their locations under `.github/`.
+Keep the lesson pages reusable across events. Publish the root community
+documents as pages and keep GitHub workflows and issue and PR templates
+under `.github/`.
 For container changes, verify `/init` startup for RStudio, the Binder-specific
 parent image, `VERSION` propagation, and the runtime project's copied files.
 

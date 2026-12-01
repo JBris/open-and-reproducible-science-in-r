@@ -56,7 +56,7 @@ lock <- renv::lockfile_read(
 lock$R$Version
 workshop_packages <- c(
   "dataspice", "meta", "pins", "rfair", "rmarkdown",
-  "synthpop", "targets", "vetiver"
+  "synthpop", "targets", "testthat", "vetiver"
 )
 vapply(
   workshop_packages,
@@ -128,6 +128,12 @@ writeLines(
   here::here(output_dir, "session-info.txt")
 )
 file.edit(here::here(output_dir, "session-info.txt"))
+```
+
+Print the session information out.
+
+```{r print-session-info, include = TRUE, echo = TRUE, message = FALSE, warning = FALSE, cache = FALSE, output = TRUE, eval = TRUE}
+sessionInfo()
 ```
 
 ## Checkpoint {#environments-checkpoint}

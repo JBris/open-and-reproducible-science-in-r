@@ -270,8 +270,8 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../pages/workshop/07_modify_and_reproduce.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Modify the analysis and reproduce the results</span></span></a>
+  <a href="../../pages/workshop/07_testing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Test the analysis before sharing it</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -492,17 +492,32 @@ div.csl-indent {
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>    scope                version
-1     all 20261128T054236Z-11d00
-2 general 20261128T054236Z-06ae2
+1     all 20261201T092317Z-11d00
+2 general 20261201T092317Z-06ae2
 + version_file dispatched
-✔ version_file completed [9ms, 23 B]
+✔ version_file completed [0ms, 23 B]
++ data_version dispatched
+✔ data_version completed [3ms, 75 B]
 + dataset_file dispatched
-✔ dataset_file completed [80ms, 931 B]
+✔ dataset_file completed [70ms, 931 B]
++ studies dispatched
+✔ studies completed [5ms, 938 B]
 + data_provenance dispatched
-✔ data_provenance completed [19ms, 293 B]
+✔ data_provenance completed [18ms, 293 B]
++ predictive_model dispatched
+✔ predictive_model completed [147ms, 2.46 kB]
 + model_pin_files dispatched
-✔ model_pin_files completed [51ms, 2.12 kB]
-✔ ended pipeline [8.9s, 4 completed, 4 skipped]</code></pre>
+Creating new version '20261201T092356Z-5259a'
+Writing to pin 'health_wellbeing_lm'
+
+Create a Model Card for your published model
+• Model Cards provide a framework for transparent, responsible reporting
+• Use the vetiver `.Rmd` template as a place to start
+This message is displayed once per session.
+✔ model_pin_files completed [121ms, 2.12 kB]
++ model_version dispatched
+✔ model_version completed [3ms, 75 B]
+✔ ended pipeline [801ms, 8 completed, 0 skipped]</code></pre>
 </div>
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>workshop_dir <span class="ot">&lt;-</span> <span class="fu">workshop_output_dir</span>()</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>data_board <span class="ot">&lt;-</span> <span class="fu">board_folder</span>(</span>
@@ -514,8 +529,8 @@ div.csl-indent {
 <pre><code># A tibble: 2 × 3
   version                created             hash 
   &lt;chr&gt;                  &lt;dttm&gt;              &lt;chr&gt;
-1 20261128T054236Z-06ae2 2026-11-28 05:42:36 06ae2
-2 20261128T054236Z-11d00 2026-11-28 05:42:36 11d00</code></pre>
+1 20261201T092317Z-06ae2 2026-12-01 09:23:17 06ae2
+2 20261201T092317Z-11d00 2026-12-01 09:23:17 11d00</code></pre>
 </div>
 </div>
 <p>The script also recorded which identifier belongs to which dataset (the <code>version</code> column). We retrieve the subset’s metadata and the full dataset by those identifiers.</p>
@@ -554,7 +569,7 @@ $filter
 [1] "population == 'general population'"
 
 $parent_version
-[1] "20261128T054236Z-11d00"
+[1] "20261201T092317Z-11d00"
 
 $source_url
 [1] "https://raw.githubusercontent.com/MathiasHarrer/dmetar/38c9b9bb5f85ea49de33e5d2536f6544d5268517/data/HealthWellbeing.rda"</code></pre>
@@ -601,19 +616,31 @@ $source_url
 <span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>model_lm <span class="ot">&lt;-</span> vetiver<span class="sc">::</span><span class="fu">vetiver_pin_read</span>(</span>
 <span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  model_board, <span class="st">"health_wellbeing_lm"</span>, <span class="at">version =</span> model_version</span>
 <span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">name =</span> model_lm<span class="sc">$</span>model_name,</span>
-<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">description =</span> model_lm<span class="sc">$</span>description,</span>
-<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">version =</span> model_lm<span class="sc">$</span>metadata<span class="sc">$</span>version,</span>
-<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">recipe =</span> model_lm<span class="sc">$</span>metadata<span class="sc">$</span>user<span class="sc">$</span>recipe,</span>
-<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">r_version =</span> model_lm<span class="sc">$</span>metadata<span class="sc">$</span>user<span class="sc">$</span>r_version,</span>
-<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">vetiver_version =</span> model_lm<span class="sc">$</span>metadata<span class="sc">$</span>user<span class="sc">$</span>vetiver_version</span>
-<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">name =</span> model_lm<span class="sc">$</span>model_name,</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">description =</span> model_lm<span class="sc">$</span>description,</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">version =</span> model_lm<span class="sc">$</span>metadata<span class="sc">$</span>version,</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">recipe =</span> model_lm<span class="sc">$</span>metadata<span class="sc">$</span>user<span class="sc">$</span>recipe,</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">r_version =</span> model_lm<span class="sc">$</span>metadata<span class="sc">$</span>user<span class="sc">$</span>r_version,</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">vetiver_version =</span> model_lm<span class="sc">$</span>metadata<span class="sc">$</span>user<span class="sc">$</span>vetiver_version</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>    tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(</span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>      <span class="at">cols =</span> <span class="fu">everything</span>(),</span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>      <span class="at">names_to =</span> <span class="st">"field"</span>,</span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a>      <span class="at">values_to =</span> <span class="st">"value"</span>,</span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a>      <span class="at">values_transform =</span> <span class="fu">list</span>(<span class="at">value =</span> as.character)</span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a>    ) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 1 × 6
-  name                description       version recipe r_version vetiver_version
-  &lt;chr&gt;               &lt;chr&gt;             &lt;chr&gt;   &lt;chr&gt;  &lt;chr&gt;     &lt;chr&gt;          
-1 health_wellbeing_lm An OLS linear re… 202611… Fishe… 4.4.1     0.2.8          </code></pre>
+<pre><code># A tibble: 6 × 2
+  field           value
+  &lt;chr&gt;           &lt;chr&gt;
+1 name            health_wellbeing_lm
+2 description     An OLS linear regression model
+3 version         20261201T092356Z-5259a
+4 recipe          Fisher z ~ log(sample size), unweighted
+5 r_version       4.4.1
+6 vetiver_version 0.2.8                                  </code></pre>
 </div>
 </div>
 <p>We can save and reload both data and models, which we treat as versioned artifacts with their respective metadata.</p>

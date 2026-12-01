@@ -21,7 +21,27 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -216,8 +236,8 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../pages/workshop/07_modify_and_reproduce.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Modify the analysis and reproduce the results</span></span></a>
+  <a href="../../pages/workshop/07_testing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Test the analysis before sharing it</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -324,6 +344,11 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#the-workflow-you-used" id="toc-the-workflow-you-used" class="nav-link" data-scroll-target="#the-workflow-you-used"><span class="header-section-number">13.2</span> The workflow you used</a></li>
   <li><a href="#extras-discussion" id="toc-extras-discussion" class="nav-link" data-scroll-target="#extras-discussion"><span class="header-section-number">13.3</span> Discussion</a></li>
   <li><a href="#follow-up-resources" id="toc-follow-up-resources" class="nav-link" data-scroll-target="#follow-up-resources"><span class="header-section-number">13.4</span> Follow-up resources</a></li>
+  <li><a href="#related-workflows-and-resources" id="toc-related-workflows-and-resources" class="nav-link" data-scroll-target="#related-workflows-and-resources"><span class="header-section-number">13.5</span> Related workflows and resources</a>
+  <ul class="collapse">
+  <li><a href="#reproducible-research-workflows" id="toc-reproducible-research-workflows" class="nav-link" data-scroll-target="#reproducible-research-workflows"><span class="header-section-number">13.5.1</span> Reproducible research workflows</a></li>
+  <li><a href="#educational-resources" id="toc-educational-resources" class="nav-link" data-scroll-target="#educational-resources"><span class="header-section-number">13.5.2</span> Educational resources</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/JBris/open-and-reproducible-science-in-r/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -398,6 +423,11 @@ ul.task-list li input[type="checkbox"] {
 <td><code>workspace/report.html</code></td>
 </tr>
 <tr class="odd">
+<td>testthat</td>
+<td>Checks of the study count, input provenance, statistical consistency, and numerical agreement with the REML reference</td>
+<td><a href="../../pages/workshop/07_testing.html">Testing exercise</a></td>
+</tr>
+<tr class="even">
 <td>GitHub releases, Zenodo</td>
 <td>A citable, archived version</td>
 <td>Release tag and <a href="https://doi.org/10.5281/zenodo.24342489">concept DOI</a></td>
@@ -426,8 +456,61 @@ ul.task-list li input[type="checkbox"] {
 <li>The lessons’ further reading sections and the <a href="../../pages/4_references.html">references</a>.</li>
 </ul>
 <p>Questions, issues, and comments after the workshop are welcome in the repository’s <a href="https://github.com/JBris/open-and-reproducible-science-in-r/discussions">GitHub Discussions</a>.</p>
+</section>
+<section id="related-workflows-and-resources" class="level2" data-number="13.5">
+<h2 data-number="13.5" class="anchored" data-anchor-id="related-workflows-and-resources"><span class="header-section-number">13.5</span> Related workflows and resources</h2>
+<p>This workshop complements several established frameworks and educational resources for open and reproducible research:</p>
+<section id="reproducible-research-workflows" class="level3" data-number="13.5.1">
+<h3 data-number="13.5.1" class="anchored" data-anchor-id="reproducible-research-workflows"><span class="header-section-number">13.5.1</span> Reproducible research workflows</h3>
+<ul>
+<li><a href="https://github.com/cjvanlissa/worcs">WORCS: A Workflow for Open Reproducible Code in Science</a> — A structured workflow supporting open and reproducible research throughout the research lifecycle <span class="citation" data-cites="vanlissa2021-worcs">(<a href="../4_references.html#ref-vanlissa2021-worcs" role="doc-biblioref">Van Lissa et al. 2021</a>)</span>.</li>
+<li><a href="https://doi.org/10.3390/psych3040053">Reproducible Research in R: A Tutorial on How to Do the Same Thing More Than Once</a> — An integrated approach to computational reproducibility and preregistration as code using Git, Make, Docker and R Markdown <span class="citation" data-cites="peikert2021-reproducible-research">(<a href="../4_references.html#ref-peikert2021-reproducible-research" role="doc-biblioref">Peikert, Lissa, and Brandmaier 2021</a>)</span>.</li>
+<li><a href="https://github.com/benmarwick/rrtools">rrtools: Tools for Writing Reproducible Research in R</a> — Tools and templates for organising research projects as reproducible research compendia <span class="citation" data-cites="marwick-rrtools">(<a href="../4_references.html#ref-marwick-rrtools" role="doc-biblioref">Marwick, n.d.</a>)</span>.</li>
+<li><a href="https://github.com/workflowr/workflowr">workflowr</a> — A framework for organising, verifying and sharing reproducible computational research <span class="citation" data-cites="blischak2019-workflowr">(<a href="../4_references.html#ref-blischak2019-workflowr" role="doc-biblioref">J. D. Blischak, Carbonetto, and Stephens 2019</a>)</span>.</li>
+<li><a href="https://github.com/saskiaotto/SCIproj">SCIproj</a> — A framework for creating scientific research compendia that support reproducibility and FAIR principles <span class="citation" data-cites="otto-sciproj">(<a href="../4_references.html#ref-otto-sciproj" role="doc-biblioref">Otto 2026</a>)</span>.</li>
+</ul>
+</section>
+<section id="educational-resources" class="level3" data-number="13.5.2">
+<h3 data-number="13.5.2" class="anchored" data-anchor-id="educational-resources"><span class="header-section-number">13.5.2</span> Educational resources</h3>
+<ul>
+<li><a href="https://book.the-turing-way.org/">The Turing Way</a> — A community-developed handbook for reproducible, ethical and collaborative data science <span class="citation" data-cites="turing-way">(<a href="../4_references.html#ref-turing-way" role="doc-biblioref">The Turing Way Community 2025</a>)</span>.</li>
+<li><a href="https://robitalec.github.io/reproducible-workflows-workshop/">Developing a Reproducible Workflow in R</a> — A practical workshop on developing reproducible analytical pipelines using R functions, targets and renv <span class="citation" data-cites="robitaille2023-workflow">(<a href="../4_references.html#ref-robitaille2023-workflow" role="doc-biblioref">Robitaille and Richmond 2023</a>)</span>.</li>
+<li><a href="https://olivierraven.github.io/Open_Research_Workflow/">Open Research Workflow</a> — A practical guide to reproducible research using R, Quarto, GitHub, renv and Zenodo <span class="citation" data-cites="raven2026-open-research">(<a href="../4_references.html#ref-raven2026-open-research" role="doc-biblioref">Raven 2026</a>)</span>.</li>
+<li><a href="https://cran.r-project.org/web/views/ReproducibleResearch.html">CRAN Task View: Reproducible Research</a> — A curated overview of tools supporting reproducible research in R <span class="citation" data-cites="cran-reproducible-research">(<a href="../4_references.html#ref-cran-reproducible-research" role="doc-biblioref">J. Blischak et al. 2026</a>)</span>.</li>
+</ul>
+<p>This workshop places particular emphasis on integrating computational reproducibility, FAIR data practices, machine-readable metadata, data and model versioning, automated analytical pipelines, reproducible reporting and research archival through a unified statistical case study.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="ref-blischak2019-workflowr" class="csl-entry" role="listitem">
+Blischak, John D., Peter Carbonetto, and Matthew Stephens. 2019. <span>“Creating and Sharing Reproducible Research Code the <span class="nocase">workflowr</span> Way.”</span> <em>F1000Research</em> 8: 1749. <a href="https://doi.org/10.12688/f1000research.20843.1">https://doi.org/10.12688/f1000research.20843.1</a>.
+</div>
+<div id="ref-cran-reproducible-research" class="csl-entry" role="listitem">
+Blischak, John, Alison Hill, Ben Marwick, Daniel Sjoberg, and Will Landau. 2026. <span>“<span>CRAN</span> Task View: Reproducible Research.”</span> August 5, 2026. <a href="https://CRAN.R-project.org/view=ReproducibleResearch">https://CRAN.R-project.org/view=ReproducibleResearch</a>.
+</div>
+<div id="ref-marwick-rrtools" class="csl-entry" role="listitem">
+Marwick, Ben. n.d. <span>“<span class="nocase">rrtools</span>: Tools for Writing Reproducible Research in <span>R</span>.”</span> GitHub. <a href="https://github.com/benmarwick/rrtools">https://github.com/benmarwick/rrtools</a>.
+</div>
+<div id="ref-otto-sciproj" class="csl-entry" role="listitem">
+Otto, Saskia. 2026. <em><span>SCIproj</span>: Creates a Scientific Project Skeleton as an <span>R</span> Package</em>. <a href="https://doi.org/10.32614/CRAN.package.SCIproj">https://doi.org/10.32614/CRAN.package.SCIproj</a>.
+</div>
+<div id="ref-peikert2021-reproducible-research" class="csl-entry" role="listitem">
+Peikert, Aaron, Caspar J. van Lissa, and Andreas M. Brandmaier. 2021. <span>“Reproducible Research in <span>R</span>: A Tutorial on How to Do the Same Thing More Than Once.”</span> <em>Psych</em> 3 (4): 836–67. <a href="https://doi.org/10.3390/psych3040053">https://doi.org/10.3390/psych3040053</a>.
+</div>
+<div id="ref-raven2026-open-research" class="csl-entry" role="listitem">
+Raven, Olivier V. 2026. <span>“Open Research Workflow: A Practical Guide to Reproducible Research Using Quarto, Positron, <span>GitHub</span>, and Zenodo.”</span> 2026. <a href="https://olivierraven.github.io/Open_Research_Workflow/">https://olivierraven.github.io/Open_Research_Workflow/</a>.
+</div>
+<div id="ref-robitaille2023-workflow" class="csl-entry" role="listitem">
+Robitaille, Alec L., and Isabella C. Richmond. 2023. <span>“Developing a Reproducible Workflow in <span>R</span> Using Functions, <span class="nocase">targets</span> and <span class="nocase">renv</span>.”</span> 2023. <a href="https://robitalec.github.io/reproducible-workflows-workshop/">https://robitalec.github.io/reproducible-workflows-workshop/</a>.
+</div>
+<div id="ref-turing-way" class="csl-entry" role="listitem">
+The Turing Way Community. 2025. <em>The Turing Way: A Handbook for Reproducible, Ethical and Collaborative Research</em>. Zenodo. <a href="https://doi.org/10.5281/zenodo.3233853">https://doi.org/10.5281/zenodo.3233853</a>.
+</div>
+<div id="ref-vanlissa2021-worcs" class="csl-entry" role="listitem">
+Van Lissa, Caspar J., Andreas M. Brandmaier, Loek Brinkman, Anna-Lena Lamprecht, Aaron Peikert, Marijn E. Struiksma, and Barbara M. I. Vreede. 2021. <span>“<span>WORCS</span>: A Workflow for Open Reproducible Code in Science.”</span> <em>Data Science</em> 4 (1): 29–49. <a href="https://doi.org/10.3233/DS-210031">https://doi.org/10.3233/DS-210031</a>.
+</div>
+</div>
+</section>
 </section>
 
 </main> <!-- /main -->

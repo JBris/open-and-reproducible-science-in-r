@@ -20,7 +20,7 @@ The original review is @ngamaba2017. The dataset documentation describes the var
 
 MyBinder runs the workshop's published image in your browser, with RStudio, R 4.4.1, Git, Quarto, and the R packages recorded in the project lockfile already installed. There is nothing to install during the workshop.
 
-1.  [Open RStudio on MyBinder](https://mybinder.org/v2/gh/JBris/open-and-reproducible-science-in-r/HEAD?urlpath=rstudio) or use the link supplied by your instructor. Start it shortly before the workshop and keep the browser tab open; MyBinder stops idle sessions.
+1.  [Open RStudio on MyBinder](https://mybinder.org/v2/gh/JBris/open-and-reproducible-science-in-r/HEAD?urlpath=rstudio) or use the link supplied by your instructor. Start it shortly before the workshop and keep the browser tab open; MyBinder stops idle sessions after roughly 10 minutes of inactivity.
 2.  MyBinder sessions are temporary. Export any important work before closing your session.
 
 ## Check the project {#preparation-project}

@@ -11,9 +11,7 @@ Connect examples to open and reproducible science and verify new factual claims
 and citations against appropriate sources.
 
 - Keep `pages/` reusable across workshops. Event names, dates, and venues belong
-  in `ANNOUNCEMENTS.md`. The unpublished plan is `draft/workshop_plan.qmd`;
-  preserve the draft render exclusion and keep it out of the sidebar. Link to
-  repository source when referring to an unpublished draft from the README.
+  in `ANNOUNCEMENTS.md`.
 - Root `ANNOUNCEMENTS.md`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`,
   `ACCESSIBILITY.md`, `SECURITY.md`, `AI_POLICY.md`, and `CHANGELOG.md` are
   website inputs. Update README/sidebar references when moving published
@@ -36,7 +34,7 @@ and citations against appropriate sources.
 - Render changed lessons as HTML with `quarto render path/to/lesson.qmd --to html`
   when the toolchain is available. For shared book configuration changes, run
   `quarto render --to all`, inspect HTML navigation/downloads, and check the PDF.
-  Check that generated local links resolve and drafts stay outside both formats.
+  Check that generated local links resolve.
 - For requested execution, inspect code and required data first and use the
   restored project environment. Report missing prerequisites and failures.
 - Keep generated output and agent instructions out of the published site.

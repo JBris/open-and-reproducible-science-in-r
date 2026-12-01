@@ -161,6 +161,7 @@ model_board <- pins::board_folder(here::here(workshop_dir, "model_store"), versi
 model_lm <- vetiver::vetiver_pin_read(
   model_board, "health_wellbeing_lm", version = model_version
 )
+
 tibble::tibble(
   name = model_lm$model_name,
   description = model_lm$description,
@@ -168,7 +169,13 @@ tibble::tibble(
   recipe = model_lm$metadata$user$recipe,
   r_version = model_lm$metadata$user$r_version,
   vetiver_version = model_lm$metadata$user$vetiver_version
-)
+) |>
+    tidyr::pivot_longer(
+      cols = everything(),
+      names_to = "field",
+      values_to = "value",
+      values_transform = list(value = as.character)
+    )
 ```
 
 We can save and reload both data and models, which we treat as versioned artifacts with their respective metadata.

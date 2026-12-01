@@ -17,7 +17,6 @@ project:
     - CHANGELOG.md
     - "!AGENTS.md"
     - "!CLAUDE.md"
-    - "!draft/"
     - "!*.rmd"
 
 book:
@@ -59,7 +58,7 @@ book:
         - pages/workshop/04_versioning.qmd
         - pages/workshop/05_targets.qmd
         - pages/workshop/06_quarto.qmd
-        - pages/workshop/07_modify_and_reproduce.qmd
+        - pages/workshop/07_testing.qmd
         - pages/workshop/08_archiving.qmd
         - pages/workshop/09_discussion.qmd
     - part: "Supplementary exercises"

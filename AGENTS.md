@@ -29,8 +29,7 @@ task introduces a package.
   ignored `workspace/` folder. Keep the templates' numbered steps and TODOs
   aligned with the references.
 - `pages/` contains reusable teaching material. Keep event names, dates, and
-  venues in `ANNOUNCEMENTS.md`. `draft/workshop_plan.qmd` is an unpublished
-  plan and is excluded from website rendering and navigation.
+  venues in `ANNOUNCEMENTS.md`.
 - `ANNOUNCEMENTS.md`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `ACCESSIBILITY.md`,
   `SECURITY.md`, `AI_POLICY.md`, and `CHANGELOG.md` live at the repository root
   so Quarto can render them. GitHub workflow, issue, and PR templates retain
@@ -67,7 +66,6 @@ report them in content reviews unless the maintainer asks to revisit them:
 - `CITATION.cff` records version 1.0.0 and a release date of 2026-12-02.
 - The pull request template has no field for AI-assistance disclosure or
   human review status.
-- The draft page plan lists Git among the preparation tools.
 
 Follow `AI_POLICY.md` when preparing contributions. Agents may perform assigned
 development work; identify which checks actually ran and whether human review

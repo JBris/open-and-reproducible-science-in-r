@@ -64,16 +64,14 @@ studies, data_provenance, data_version -> predictive_model -> model_pin_files ->
 fit, data_provenance, data_version, model_version, pipeline_file -> result -> summary_file
 ```
 
-`version_file`, `dataset_file`, and `summary_file` are file targets: *targets* tracks the contents of the selection file, the pinned RDS file, and the summary CSV. `pipeline_file` tracks the analysis script and its checksum.
+`version_file`, `dataset_file`, and `summary_file` are file targets: *targets* tracks the contents of the selection file, the pinned RDS file, and the summary CSV. `pipeline_file` tracks the analysis script and its hash.
 :::
 
-The model uses the raw Pearson correlations and study sample sizes. *meta* transforms each correlation to Fisher's z scale and pools the effects with a random-effects model. We use restricted maximum likelihood (REML) to estimate between-study variance and the Hartung–Knapp method for the 95% confidence interval of the pooled correlation. The summary converts the estimate and limits back to the correlation scale. It also records between-study heterogeneity and a 95% prediction interval, which the report lesson explains.
-
-This model treats study summaries as independent and assumes their correlations address a comparable association. Differences in populations, measures, and sampling limit interpretation. This is a worked example of pooling reported effects from the supplied studies [@harrer2021, sec. 4.2.4].
+The model uses the raw Pearson correlations and study sample sizes. *meta* transforms each correlation to Fisher's z scale and pools the effects with a random-effects model. We use restricted maximum likelihood (REML) to estimate between-study variance. It also records between-study heterogeneity and a 95% prediction interval, which the report lesson explains.
 
 ## Step 1: copy the workbook pipeline
 
-Run this code. It loads the *targets* functions and copies the partially completed template to `workspace/_targets.R`, your own working copy. The copy is only made if it does not exist yet, so rerunning the chunk keeps your edits. Git ignores the `workspace/` folder, so the supplied template stays unchanged.
+Run this code. It loads the *targets* functions and copies the partially completed template to `workspace/_targets.R`, your own working copy. The copy is only made if it does not exist yet, so rerunning the chunk keeps your edits.
 
 ```{r health-targets-setup, include = TRUE, echo = TRUE, message = FALSE, warning = FALSE, cache = FALSE, output = TRUE, eval = TRUE}
 withr::with_dir(
@@ -87,10 +85,6 @@ box::use(
 )
 invisible(loadNamespace("visNetwork")) # Load the graph display package quietly.
 
-withr::with_dir(
-  here::here(),
-  source("pipelines/workshop_support.R")
-)
 workshop_dir <- workshop_output_dir()
 pipeline_template <- here::here(
   "pipelines", "exercise", "_targets_health_wellbeing.R"
@@ -107,16 +101,17 @@ if (!file.exists(pipeline_script)) {
 
 ## Step 2: run the pipeline before completing it
 
-Open `workspace/_targets.R` in RStudio and read the numbered steps. Then draw the dependency graph and try to run the pipeline.
+Try to run the pipeline and draw its dependency graph.
 
 ```{r health-targets-first-run, include = TRUE, echo = TRUE, eval = FALSE}
+tar_make(script = pipeline_script, store = pipeline_store)
+
 tar_visnetwork(
   script = pipeline_script,
   store = pipeline_store,
   targets_only = TRUE,
   outdated = TRUE
 )
-tar_make(script = pipeline_script, store = pipeline_store)
 ```
 
 Nothing connects `result` to `summary_file` and the `fit` step has thrown an error. The run stops at a TODO placeholder.
@@ -135,6 +130,8 @@ file.edit(
   pipeline_script
 )
 ```
+
+Answers below.
 
 ::: {.callout-tip collapse="true"}
 ## Solution to TODO 1
@@ -177,14 +174,15 @@ tar_visnetwork(
 )
 ```
 
-On the first complete run, targets with new or changed inputs report that they completed. *targets* saves every result in the pipeline store, here `outputs/health-wellbeing/_targets`, and `tar_read()` loads a saved result without rerunning anything.
+On the first complete run, targets with new or changed inputs report that they completed. *targets* saves every result in a pipeline store, such that completed steps won't rerun unless their dependencies change.
 
-## Step 5: run it again
+## Step 5: predict what rebuilds {#predict-the-rebuild}
 
-Run the pipeline a second time and ask which targets are outdated.
+Run the pipeline again and observe the results:
 
 ```{r health-targets-rerun, include = TRUE, echo = TRUE, message = FALSE, warning = FALSE, cache = FALSE, output = TRUE, eval = FALSE}
 tar_make(script = pipeline_script, store = pipeline_store)
+
 tar_visnetwork(
   script = pipeline_script,
   store = pipeline_store,
@@ -193,11 +191,12 @@ tar_visnetwork(
 )
 ```
 
-Nothing runs, and no target is outdated. *targets* reruns a step only when its code, its upstream targets, or its tracked files change.
+All of the pipeline steps are skipped. Steps will only be re-executed if the state of their dependencies change.
 
 ## Checkpoint {#targets-checkpoint}
 
-Refer to the bottom two steps of `workspace/_targets.R`. We have fitted a mixed-effect meta-analysis model and written the results to a CSV file: `outputs/health-wellbeing/meta-summary.csv`.
+The last two targets in `workspace/_targets.R` summarise the random-effects
+meta-analysis and write `outputs/health-wellbeing/meta-summary.csv`.
 
 ```{r meta-summary-view, include = TRUE, echo = TRUE, message = FALSE, warning = FALSE, cache = FALSE, output = TRUE, eval = FALSE}
 read.csv(here::here(

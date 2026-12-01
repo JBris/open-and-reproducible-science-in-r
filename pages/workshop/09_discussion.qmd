@@ -25,6 +25,7 @@ Each stage recorded something another researcher needs to understand, rerun, or 
 | pins, vetiver | Exact input and predictive model versions | `dataset-versions.csv`, `predictive-model-version.txt`, pin metadata |
 | targets | The steps from input to summary, and their dependencies | `workspace/_targets.R`, `meta-summary.csv` |
 | Quarto | Methods, results, and provenance in one document | `workspace/report.html` |
+| testthat | Checks of the study count, input provenance, statistical consistency, and numerical agreement with the REML reference | [Testing exercise](07_testing.qmd) |
 | GitHub releases, Zenodo | A citable, archived version | Release tag and [concept DOI](https://doi.org/10.5281/zenodo.24342489) |
 
 ## Discussion {#extras-discussion}
@@ -47,3 +48,24 @@ In the remaining time, we can cover any questions or comments.
 -   The lessons' further reading sections and the [references](../4_references.qmd).
 
 Questions, issues, and comments after the workshop are welcome in the repository's [GitHub Discussions](https://github.com/JBris/open-and-reproducible-science-in-r/discussions).
+
+## Related workflows and resources
+
+This workshop complements several established frameworks and educational resources for open and reproducible research:
+
+### Reproducible research workflows
+
+- [WORCS: A Workflow for Open Reproducible Code in Science](https://github.com/cjvanlissa/worcs) — A structured workflow supporting open and reproducible research throughout the research lifecycle [@vanlissa2021-worcs].
+- [Reproducible Research in R: A Tutorial on How to Do the Same Thing More Than Once](https://doi.org/10.3390/psych3040053) — An integrated approach to computational reproducibility and preregistration as code using Git, Make, Docker and R Markdown [@peikert2021-reproducible-research].
+- [rrtools: Tools for Writing Reproducible Research in R](https://github.com/benmarwick/rrtools) — Tools and templates for organising research projects as reproducible research compendia [@marwick-rrtools].
+- [workflowr](https://github.com/workflowr/workflowr) — A framework for organising, verifying and sharing reproducible computational research [@blischak2019-workflowr].
+- [SCIproj](https://github.com/saskiaotto/SCIproj) — A framework for creating scientific research compendia that support reproducibility and FAIR principles [@otto-sciproj].
+
+### Educational resources
+
+- [The Turing Way](https://book.the-turing-way.org/) — A community-developed handbook for reproducible, ethical and collaborative data science [@turing-way].
+- [Developing a Reproducible Workflow in R](https://robitalec.github.io/reproducible-workflows-workshop/) — A practical workshop on developing reproducible analytical pipelines using R functions, targets and renv [@robitaille2023-workflow].
+- [Open Research Workflow](https://olivierraven.github.io/Open_Research_Workflow/) — A practical guide to reproducible research using R, Quarto, GitHub, renv and Zenodo [@raven2026-open-research].
+- [CRAN Task View: Reproducible Research](https://cran.r-project.org/web/views/ReproducibleResearch.html) — A curated overview of tools supporting reproducible research in R [@cran-reproducible-research].
+
+This workshop places particular emphasis on integrating computational reproducibility, FAIR data practices, machine-readable metadata, data and model versioning, automated analytical pipelines, reproducible reporting and research archival through a unified statistical case study.

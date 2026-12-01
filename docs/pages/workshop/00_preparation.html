@@ -270,8 +270,8 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../pages/workshop/07_modify_and_reproduce.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Modify the analysis and reproduce the results</span></span></a>
+  <a href="../../pages/workshop/07_testing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Test the analysis before sharing it</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -419,7 +419,7 @@ div.csl-indent {
 <h2 data-number="4.3" class="anchored" data-anchor-id="choose-your-computing-environment"><span class="header-section-number">4.3</span> Open the prepared environment</h2>
 <p>MyBinder runs the workshop’s published image in your browser, with RStudio, R 4.4.1, Git, Quarto, and the R packages recorded in the project lockfile already installed. There is nothing to install during the workshop.</p>
 <ol type="1">
-<li><a href="https://mybinder.org/v2/gh/JBris/open-and-reproducible-science-in-r/HEAD?urlpath=rstudio">Open RStudio on MyBinder</a> or use the link supplied by your instructor. Start it shortly before the workshop and keep the browser tab open; MyBinder stops idle sessions.</li>
+<li><a href="https://mybinder.org/v2/gh/JBris/open-and-reproducible-science-in-r/HEAD?urlpath=rstudio">Open RStudio on MyBinder</a> or use the link supplied by your instructor. Start it shortly before the workshop and keep the browser tab open; MyBinder stops idle sessions after roughly 10 minutes of inactivity.</li>
 <li>MyBinder sessions are temporary. Export any important work before closing your session.</li>
 </ol>
 </section>
@@ -468,12 +468,18 @@ div.csl-indent {
 <span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>  here<span class="sc">::</span><span class="fu">here</span>(),</span>
 <span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">source</span>(<span class="st">"pipelines/prepare_health_wellbeing.R"</span>)</span>
 <span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Creating new version '20261201T092317Z-11d00'
+Writing to pin 'health_wellbeing'
+Creating new version '20261201T092317Z-06ae2'
+Writing to pin 'health_wellbeing'</code></pre>
+</div>
 <div class="cell-output cell-output-stdout">
 <pre><code>    scope                version
-1     all 20261128T054236Z-11d00
-2 general 20261128T054236Z-06ae2</code></pre>
+1     all 20261201T092317Z-11d00
+2 general 20261201T092317Z-06ae2</code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(health, <span class="dv">5</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(health, <span class="dv">5</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>           author   cor      n         population     country
 1        An, 2008 0.620    121 general population South Korea

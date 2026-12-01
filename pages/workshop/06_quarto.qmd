@@ -152,7 +152,13 @@ Reload `report.html` in your browser. Then compare its values with the summary f
 summary_csv <- read.csv(
   here::here(workshop_output_dir(), "meta-summary.csv")
 )
-summary_csv[, c("data_version", "studies", "pooled_r", "ci_lower", "ci_upper")]
+summary_csv[, c("data_version", "studies", "pooled_r", "ci_lower", "ci_upper")] |>
+  tidyr::pivot_longer(
+    cols = everything(),
+    names_to = "field",
+    values_to = "value",
+    values_transform = list(value = as.character)
+  )
 ```
 
 Run this code to render the report and open it in your browser.
@@ -213,7 +219,8 @@ Extensions are stored locally in `_extensions/`. Include that folder with the ar
 
 ## Checkpoint {#quarto-checkpoint}
 
-Next, you will change an analysis setting and reproduce the results. [Modify the analysis and reproduce the results](07_modify_and_reproduce.qmd)
+Next, you will use `testthat` to check the summary behind your report.
+[Test the analysis before sharing it](07_testing.qmd)
 
 ## Further reading
 
