@@ -79,4 +79,4 @@ You are ready when:
 -   You know your R version and `renv::status()` reports no problems.
 -   The meta-analysis dataset is downloaded.
 
-Continue to the [introduction, reproducibility principles, Git and GitHub](01_open_science.qmd).
+Continue to the [introduction, reproducibility principles, Git and GitHub](01_open_science.qmd#our-example-health-and-well-being).

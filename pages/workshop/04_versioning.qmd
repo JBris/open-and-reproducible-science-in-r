@@ -182,7 +182,7 @@ We can save and reload both data and models, which we treat as versioned artifac
 
 ## Checkpoint {#versioning-checkpoint}
 
-Next, you will build and run the analysis yourself. [Build and execute a targets meta-analysis pipeline](05_targets.qmd)
+Next, you will build and run the analysis yourself. [Build and execute a targets meta-analysis pipeline](05_targets.qmd#the-pipeline-at-a-glance)
 
 ## Further reading
 

@@ -448,7 +448,7 @@ div.csl-indent {
 <section id="prereg-run" class="level2" data-number="15.3">
 <h2 data-number="15.3" class="anchored" data-anchor-id="prereg-run"><span class="header-section-number">15.3</span> Step 2: run the planned analysis</h2>
 <p>The plan calls for the full snapshot, REML and a 95% Hartung–Knapp interval.</p>
-<p>Reuse the completed <a href="../../pages/workshop/05_targets.html">workshop pipeline</a>. Give this exercise its own output directory so that it has a separate pin board and targets store.</p>
+<p>Reuse the completed <a href="../../pages/workshop/05_targets.html#check-dependencies">workshop pipeline</a>. Give this exercise its own output directory so that it has a separate pin board and targets store.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>analysis_dir <span class="ot">&lt;-</span> here<span class="sc">::</span><span class="fu">here</span>(prereg_dir, <span class="st">"analysis"</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -476,7 +476,7 @@ div.csl-indent {
 </section>
 <section id="prereg-report" class="level2" data-number="15.4">
 <h2 data-number="15.4" class="anchored" data-anchor-id="prereg-report"><span class="header-section-number">15.4</span> Step 3: report the results and deviations</h2>
-<p>Render the completed <a href="../../pages/workshop/06_quarto.html">Quarto report</a> with this exercise’s summary. The report includes the methods, findings and input provenance.</p>
+<p>Render the completed <a href="../../pages/workshop/06_quarto.html#step-1-copy-and-render-the-template">Quarto report</a> with this exercise’s summary. The report includes the methods, findings and input provenance.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>report_file <span class="ot">&lt;-</span> here<span class="sc">::</span><span class="fu">here</span>(prereg_dir, <span class="st">"report.qmd"</span>)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(report_file)) {</span>

@@ -151,7 +151,7 @@ For this snapshot, a statement such as "Public download, no sign-in required" be
 
 ## Checkpoint {#metadata-checkpoint}
 
-The record now says what the data mean and how to get them. It does not say which version of the data produced a given result. Next, we identify that version. [Data and model versioning](04_versioning.qmd)
+The record now says what the data mean and how to get them. It does not say which version of the data produced a given result. Next, we identify that version. [Data and model versioning](04_versioning.qmd#store-dataset-versions-with-pins)
 
 ## Further reading
 
@@ -159,4 +159,4 @@ The record now says what the data mean and how to get them. It does not say whic
 -   Assessing what a published identifier exposes with rfair [@rfair].
 -   FAIR Principles: [@gofair-principles].
 -   CARE Principles: [@gida-care-principles].
--   [Inspecting an archived Zenodo record](08_archiving.qmd).
+-   [Inspecting an archived Zenodo record](08_archiving.qmd#inspect-a-zenodo-record).

@@ -220,7 +220,7 @@ Extensions are stored locally in `_extensions/`. Include that folder with the ar
 ## Checkpoint {#quarto-checkpoint}
 
 Next, you will use `testthat` to check the summary behind your report.
-[Test the analysis before sharing it](07_testing.qmd)
+[Test the analysis before sharing it](07_testing.qmd#step-1-copy-the-test-file)
 
 ## Further reading
 

@@ -54,7 +54,7 @@ browseURL(
 
 The plan calls for the full snapshot, REML and a 95% Hartung–Knapp interval.
 
-Reuse the completed [workshop pipeline](05_targets.qmd). Give this exercise
+Reuse the completed [workshop pipeline](05_targets.qmd#check-dependencies). Give this exercise
 its own output directory so that it has a separate pin board and targets
 store.
 
@@ -88,7 +88,7 @@ For this snapshot, you should get 29 studies and a pooled correlation of about 0
 
 ## Step 3: report the results and deviations {#prereg-report}
 
-Render the completed [Quarto report](06_quarto.qmd) with this exercise's
+Render the completed [Quarto report](06_quarto.qmd#step-1-copy-and-render-the-template) with this exercise's
 summary. The report includes the methods, findings and input provenance.
 
 ```{r prereg-render-report, eval = FALSE}

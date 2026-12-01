@@ -498,34 +498,11 @@ div.csl-indent {
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>    scope                version
-1     all 20261201T102329Z-11d00
-2 general 20261201T102329Z-06ae2
+1     all 20261201T103210Z-11d00
+2 general 20261201T103210Z-06ae2
 - One or more packages recorded in the lockfile are not installed.
 - Use `renv::status()` for more details.
-+ version_file dispatched
-✔ version_file completed [1ms, 23 B]
-+ data_version dispatched
-✔ data_version completed [1ms, 75 B]
-+ dataset_file dispatched
-✔ dataset_file completed [72ms, 931 B]
-+ studies dispatched
-✔ studies completed [0ms, 938 B]
-+ data_provenance dispatched
-✔ data_provenance completed [4ms, 293 B]
-+ predictive_model dispatched
-✔ predictive_model completed [149ms, 2.47 kB]
-+ model_pin_files dispatched
-Creating new version '20261201T102352Z-5259a'
-Writing to pin 'health_wellbeing_lm'
-
-Create a Model Card for your published model
-• Model Cards provide a framework for transparent, responsible reporting
-• Use the vetiver `.Rmd` template as a place to start
-This message is displayed once per session.
-✔ model_pin_files completed [37ms, 2.12 kB]
-+ model_version dispatched
-✔ model_version completed [0ms, 75 B]
-✔ ended pipeline [573ms, 8 completed, 0 skipped]</code></pre>
+✔ skipped pipeline [164ms, 8 skipped]</code></pre>
 </div>
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>workshop_dir <span class="ot">&lt;-</span> <span class="fu">workshop_output_dir</span>()</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>data_board <span class="ot">&lt;-</span> <span class="fu">board_folder</span>(</span>
@@ -537,8 +514,8 @@ This message is displayed once per session.
 <pre><code># A tibble: 2 × 3
   version                created             hash 
   &lt;chr&gt;                  &lt;dttm&gt;              &lt;chr&gt;
-1 20261201T102329Z-06ae2 2026-12-01 10:23:29 06ae2
-2 20261201T102329Z-11d00 2026-12-01 10:23:29 11d00</code></pre>
+1 20261201T103210Z-06ae2 2026-12-01 10:32:10 06ae2
+2 20261201T103210Z-11d00 2026-12-01 10:32:10 11d00</code></pre>
 </div>
 </div>
 <p>The script also recorded which identifier belongs to which dataset (the <code>version</code> column). We retrieve the subset’s metadata and the full dataset by those identifiers.</p>
@@ -577,7 +554,7 @@ $filter
 [1] "population == 'general population'"
 
 $parent_version
-[1] "20261201T102329Z-11d00"
+[1] "20261201T103210Z-11d00"
 
 $source_url
 [1] "https://raw.githubusercontent.com/MathiasHarrer/dmetar/38c9b9bb5f85ea49de33e5d2536f6544d5268517/data/HealthWellbeing.rda"</code></pre>
@@ -645,7 +622,7 @@ $source_url
   &lt;chr&gt;           &lt;chr&gt;
 1 name            health_wellbeing_lm
 2 description     An OLS linear regression model
-3 version         20261201T102352Z-5259a
+3 version         20261201T103227Z-5259a
 4 recipe          Fisher z ~ log(sample size), unweighted
 5 r_version       4.4.1
 6 vetiver_version 0.2.8                                  </code></pre>
@@ -655,7 +632,7 @@ $source_url
 </section>
 <section id="versioning-checkpoint" class="level2" data-number="8.4">
 <h2 data-number="8.4" class="anchored" data-anchor-id="versioning-checkpoint"><span class="header-section-number">8.4</span> Checkpoint</h2>
-<p>Next, you will build and run the analysis yourself. <a href="../../pages/workshop/05_targets.html">Build and execute a targets meta-analysis pipeline</a></p>
+<p>Next, you will build and run the analysis yourself. <a href="../../pages/workshop/05_targets.html#the-pipeline-at-a-glance">Build and execute a targets meta-analysis pipeline</a></p>
 </section>
 <section id="further-reading" class="level2" data-number="8.5">
 <h2 data-number="8.5" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">8.5</span> Further reading</h2>

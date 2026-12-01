@@ -77,14 +77,14 @@ archive
 
 Open science can include restricted-access data: you can share the methods, code, metadata, and access conditions while restricting the original observations.
 
-Synthetic data generated with *synthpop* can help others test whether a workflow runs. It does not let them verify findings computed from data that cannot be accessed, and it does not guarantee privacy. The [supplementary synthetic data exercise](10_synthetic_data.qmd) works through an example after the workshop.
+Synthetic data generated with *synthpop* can help others test whether a workflow runs. It does not let them verify findings computed from data that cannot be accessed, and it does not guarantee privacy. The [supplementary synthetic data exercise](10_synthetic_data.qmd#prepare-the-study-summaries) works through an example after the workshop.
 
 ## Checkpoint {#zenodo-checkpoint}
 
 If you preregistered the analysis, keep the study plan with the report and
-cite its registry record. [Supplementary preregistration exercise](11_prereg.qmd)
+cite its registry record. [Supplementary preregistration exercise](11_prereg.qmd#prereg-draft)
 
-We finish with questions and discussion. [Questions and discussion](09_discussion.qmd)
+We finish with questions and discussion. [Questions and discussion](09_discussion.qmd#extras-discussion)
 
 ## After the workshop: archive your own releases {#zenodo-github-integration}
 

@@ -8,16 +8,16 @@
 
 This book contains the **Open and Reproducible Science in R** workshop materials. In 90 minutes, we follow the `HealthWellbeing` dataset through an end-to-end reproducible research workflow. We start with Git and GitHub, including a short activity in which you read the workshop's history. Short demonstrations then cover computational environments, FAIR metadata, and data and model versioning. In the hands-on exercises, you complete and modify a `targets` meta-analysis pipeline, render a Quarto report from its outputs, and check the summary with `testthat`. We finish with releases, archiving, and discussion.
 
-After the workshop, try the supplementary exercises on [synthetic data with synthpop](pages/workshop/10_synthetic_data.qmd) and [preregistration with prereg](pages/workshop/11_prereg.qmd).
+After the workshop, try the supplementary exercises on [synthetic data with synthpop](pages/workshop/10_synthetic_data.qmd#prepare-the-study-summaries) and [preregistration with prereg](pages/workshop/11_prereg.qmd#prereg-draft).
 
 ## Getting started
 
-Read the learning objectives and programme, then open the prepared MyBinder environment before the session. Some familiarity with R will help you follow the material. [Introduction](pages/1_introduction.qmd) · [Preparation](pages/workshop/00_preparation.qmd)
+Read the learning objectives and programme, then open the prepared MyBinder environment before the session. Some familiarity with R will help you follow the material. [Introduction](pages/1_introduction.qmd#about-the-workshop) · [Preparation](pages/workshop/00_preparation.qmd#choose-your-computing-environment)
 
 Use the book navigation to move between chapters. A PDF download is available from the HTML book's download menu once both output formats have been rendered. The PDF contains the same configured chapters in a single document.
 
 ## People and community
 
-See the [coordinators](pages/2_coordinators.qmd) for presenter and co-author information. Event dates and venues are listed in the [workshop announcements](ANNOUNCEMENTS.md).
+See the [coordinators](pages/2_coordinators.qmd#james-bristow) for presenter and co-author information. Event dates and venues are listed in the [workshop announcements](ANNOUNCEMENTS.md#aimos2026-open-and-reproducible-science-in-r).
 
 The community chapters contain contribution, accessibility, conduct, security, and AI-assisted development policies, followed by the changelog.
