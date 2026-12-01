@@ -83,8 +83,9 @@ reproducible, preserve raw data, and explain substantive scientific assumptions.
 Follow existing formatting and `.lintr`; avoid mass formatting during small edits.
 
 The core covers dataset metadata and FAIR assessment with dataspice and rfair,
-and data and model versioning with pins and vetiver. synthpop is a supplementary
-exercise, and differential privacy is a possible future extension. Use public
+and data and model versioning with pins and vetiver. The supplementary exercises
+cover synthetic data with synthpop and preregistration with prereg.
+Differential privacy is a possible future extension. Use public
 teaching data and do not infer a privacy guarantee from synthetic observations
 or utility scores.
 

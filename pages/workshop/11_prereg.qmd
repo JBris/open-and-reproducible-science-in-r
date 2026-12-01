@@ -1,0 +1,179 @@
+---
+title: "Supplementary exercise: preregistration with prereg"
+subtitle: "After the workshop · prereg"
+editor: source
+editor_options:
+  chunk_output_type: inline
+---
+
+## Introduction
+
+This 20–25 minute exercise takes place after the workshop. You will render a
+study plan with *prereg*, see how to register it, and run the analysis it
+specifies. You will then compare the plan with the results and document how
+you would report a change.
+
+Preregistration records research decisions in a time-stamped plan before
+the relevant data collection or analysis. Here we experience that workflow
+using the already analysed `HealthWellbeing` teaching snapshot.  
+ 
+## Step 1: draft and render the protocol {#prereg-draft}
+
+The completed R Markdown example specifies the research question, eligibility
+rules, estimator and outcomes. It uses the PDF output format supplied by
+*prereg* [@prereg]. Open your working copy and find the decisions you will
+later check against the pipeline. [prereg package documentation](https://cran.r-project.org/package=prereg)
+
+```{r prereg-copy-and-render, eval = FALSE}
+prereg_dir <- here::here("workspace", "prereg")
+plan_file <- here::here(prereg_dir, "health-wellbeing-plan.Rmd")
+plan_template <- here::here(
+  "pipelines", "exercise", "health_wellbeing_prereg.Rmd"
+)
+
+dir.create(prereg_dir, recursive = TRUE, showWarnings = FALSE)
+if (!file.exists(plan_file)) {
+  stopifnot(file.copy(plan_template, plan_file))
+}
+
+plan_pdf <- rmarkdown::render(plan_file)
+plan_pdf
+```
+
+Read the PDF. Can a colleague tell which study summaries to use, what
+happens if a record is invalid, and which result answers the primary
+question? 
+
+```{r view-prereg-pdf, eval = FALSE, output = TRUE, echo = TRUE}
+browseURL(
+  here::here(prereg_dir, "health-wellbeing-plan.pdf")
+)
+```
+
+## Step 2: run the planned analysis {#prereg-run}
+
+The plan calls for the full snapshot, REML and a 95% Hartung–Knapp interval.
+
+Reuse the completed [workshop pipeline](05_targets.qmd). Give this exercise
+its own output directory so that it has a separate pin board and targets
+store.
+
+```{r prereg-run-pipeline, eval = FALSE}
+analysis_dir <- here::here(prereg_dir, "analysis")
+
+withr::with_envvar(c(WORKSHOP_OUTPUT_DIR = analysis_dir), {
+  withr::with_dir(
+    here::here(),
+    source("pipelines/prepare_health_wellbeing.R")
+  )
+  targets::tar_make(
+    script = here::here("pipelines", "_targets_health_wellbeing.R"),
+    store = here::here(analysis_dir, "_targets")
+  )
+})
+
+summary_file <- here::here(analysis_dir, "meta-summary.csv")
+result <- read.csv(summary_file, colClasses = c(data_version = "character"))
+result[, c(
+  "data_version", "raw_md5", "data_scope", "studies",
+  "effect_scale", "tau_method", "interval_method", "confidence_level"
+)]
+round(result[, c("pooled_r", "ci_lower", "ci_upper")], 3)
+```
+
+Compare the hash, model choices and interval level with the plan. 
+
+For this snapshot, you should get 29 studies and a pooled correlation of about 0.363, with a
+95% confidence interval of 0.309 to 0.415. 
+
+## Step 3: report the results and deviations {#prereg-report}
+
+Render the completed [Quarto report](06_quarto.qmd) with this exercise's
+summary. The report includes the methods, findings and input provenance.
+
+```{r prereg-render-report, eval = FALSE}
+report_file <- here::here(prereg_dir, "report.qmd")
+if (!file.exists(report_file)) {
+  stopifnot(file.copy(
+    here::here("pipelines", "health_wellbeing_report.qmd"),
+    report_file
+  ))
+}
+
+status <- system2("quarto", c(
+  "render", shQuote(report_file), "--to", "html",
+  "-P", shQuote(paste0("summary_file:", summary_file))
+))
+
+browseURL(
+  here::here(prereg_dir, "report.html")
+)
+```
+
+Add this section to `report.qmd` after the `Methods` section.
+
+``` markdown
+## Protocol and deviations
+
+The [teaching protocol](health-wellbeing-plan.pdf) was written with prior
+knowledge of the dataset and published findings. The practice analysis
+followed the protocol's eligibility rules and used REML with a 95%
+Hartung–Knapp confidence interval.
+```
+
+```{r prereg-edit-report, eval = FALSE}
+file.edit(
+  report_file
+)
+```
+
+Then rerender the report. Look for the `Protocol and deviations` section.
+
+```{r prereg-render-report-again, eval = FALSE}
+status <- system2("quarto", c(
+  "render", shQuote(report_file), "--to", "html",
+  "-P", shQuote(paste0("summary_file:", summary_file))
+))
+
+browseURL(
+  here::here(prereg_dir, "report.html")
+)
+```
+
+Suppose you added a DerSimonian–Laird sensitivity analysis after reviewing
+the REML result. Record when you made that decision, why you wanted to check
+sensitivity to the variance estimator, and which results it affected.
+Keep the REML result as the planned primary analysis and label the added
+analysis exploratory. [Compare estimators in the testing exercise](07_testing.qmd#compare-estimators)
+
+### Viewing prereg templates {#viewing-prereg-templates}
+
+For any new studies, start from an appropriate template. For example,
+`rmarkdown::draft("my-plan.Rmd", "cos_prereg", package = "prereg")` opens
+the Center for Open Science template.
+
+```{r view-cos-prereg-draft, eval = FALSE, output = TRUE, echo = TRUE}
+prereg_file <- here::here(prereg_dir, "my-cos-plan.Rmd")
+
+if (!file.exists(prereg_file)) {
+  rmarkdown::draft(
+    prereg_file,
+    template = "cos_prereg",
+    package = "prereg",
+    edit = FALSE
+  )
+}
+
+file.edit(prereg_file)
+```
+
+## Checkpoint {#prereg-checkpoint}
+
+You now have a protocol PDF, a saved pipeline summary and a report. A
+colleague should be able to trace a result to the plan and the versioned
+inputs, and distinguish the planned analysis from later decisions.
+
+## Further reading
+
+- A worked example of preregistration as code [@peikert2021-reproducible-research].
+- [OSF guidance on preparing and submitting registrations](https://help.osf.io/article/330-welcome-to-registrations) [@osf-registrations].

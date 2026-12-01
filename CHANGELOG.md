@@ -1,5 +1,45 @@
 # Changelog
 
+## [1.1.0] - 2026-12-01
+
+### Added
+
+- Replace the modify-and-reproduce exercise with a `testthat` lesson. Run
+  five tests from `workspace/tests/` to check study count, dataset provenance,
+  correlation and interval consistency, and numerical agreement with a
+  saved REML reference. Switch to DerSimonian–Laird to see which check fails.
+- Add a supplementary preregistration exercise after synthetic data. Use
+  `prereg` to render the HealthWellbeing study plan, rehearse OSF registration,
+  run the planned meta-analysis, and link the protocol and document deviations
+  in a Quarto report.
+- Add related reproducible research workflows and learning resources to the
+  README, discussion chapter, and bibliography.
+
+### Changed
+
+- Keep the REML analysis for the report exercise and move the estimator
+  comparison to the testing lesson. Include the tests and reference summary
+  in the archiving checklist.
+- Refine the MyBinder preparation, FAIR metadata, and model versioning
+  demonstrations. Use the Quarto source editor with inline chunk output.
+- Lock `testthat` and `prereg` 0.6.0 in `renv.lock` and add the LaTeX
+  `titling` package to the RStudio and Binder image recipes.
+- Pin the Memgraph, Lab, and MCP Compose images to versions 3.14.0, 3.14.3,
+  and 0.4.2, respectively.
+- Update the supplementary exercise links and refresh the HTML book, PDF,
+  search index, and sitemap for the new material.
+
+### Fixed
+
+- Open the copied test file using its exact path on Linux and point the
+  archiving lesson to the current testing section.
+- Update the Zenodo repository setup link and remove obsolete draft links.
+
+### Removed
+
+- Retire the unpublished workshop plans and simulated attendee review
+  files and update the contributor and agent guidance.
+
 ## [1.0.1] - 2026-11-29
 
 ### Changed
@@ -266,6 +306,7 @@
 - Generalised the workshop pages for reuse across events, with event-specific details in announcements.
 
 [Unreleased]: https://github.com/JBris/open-and-reproducible-science-in-r/compare/v1.0.1...main
+[1.1.0]: https://github.com/JBris/open-and-reproducible-science-in-r/releases/tag/v1.1.0
 [1.0.1]: https://github.com/JBris/open-and-reproducible-science-in-r/releases/tag/v1.0.1
 [1.0.0]: https://github.com/JBris/open-and-reproducible-science-in-r/releases/tag/v1.0.0
 [0.9.0]: https://github.com/JBris/open-and-reproducible-science-in-r/releases/tag/v0.9.0

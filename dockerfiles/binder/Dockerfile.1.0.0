@@ -47,7 +47,7 @@ RUN tinytex_bin="$(find "${HOME}/.TinyTeX/bin" -mindepth 1 -maxdepth 1 -type d -
     && test -x "${tinytex_bin}/tlmgr" \
     && export PATH="${tinytex_bin}:${PATH}" \
     && tlmgr update --self --all \
-    && tlmgr install koma-script selnolig nameref luatexbase caption \
+    && tlmgr install koma-script selnolig nameref luatexbase caption titling \
     && luaotfload-tool --update --force
 USER root
 

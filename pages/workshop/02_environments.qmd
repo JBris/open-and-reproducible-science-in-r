@@ -55,7 +55,7 @@ lock <- renv::lockfile_read(
 )
 lock$R$Version
 workshop_packages <- c(
-  "dataspice", "meta", "pins", "rfair", "rmarkdown",
+  "dataspice", "meta", "pins", "prereg", "rfair", "rmarkdown",
   "synthpop", "targets", "testthat", "vetiver"
 )
 vapply(

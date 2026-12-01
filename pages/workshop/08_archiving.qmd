@@ -81,6 +81,9 @@ Synthetic data generated with *synthpop* can help others test whether a workflow
 
 ## Checkpoint {#zenodo-checkpoint}
 
+If you preregistered the analysis, keep the study plan with the report and
+cite its registry record. [Supplementary preregistration exercise](11_prereg.qmd)
+
 We finish with questions and discussion. [Questions and discussion](09_discussion.qmd)
 
 ## After the workshop: archive your own releases {#zenodo-github-integration}

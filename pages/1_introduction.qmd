@@ -44,11 +44,14 @@ By the end of the workshop, participants should be able to:
 | 82–90 min | 8 min | [Questions and discussion](workshop/09_discussion.qmd) | Interactive |
 | **Total** | **90 min** |  |  |
 
-## Supplementary exercise
+## Supplementary exercises
 
 Open science can include restricted-access data. Researchers can document their methods, code, and access conditions while restricting the original observations.
 
-Synthetic data can help readers test whether a workflow runs. Synthetic data with `synthpop` is a supplementary exercise for after the workshop. The archiving segment mentions it briefly when discussing data that cannot be shared. [Synthetic data with synthpop](workshop/10_synthetic_data.qmd)
+-   Generate synthetic study summaries and investigate what a reader can check
+    with them. [Synthetic data with synthpop](workshop/10_synthetic_data.qmd)
+-   Draft and render a study plan, run the planned analysis and document
+    deviations. [Preregistration with prereg](workshop/11_prereg.qmd)
 
 ## Principles to put into practice {#intro-principles}
 
