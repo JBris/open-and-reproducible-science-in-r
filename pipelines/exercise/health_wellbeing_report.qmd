@@ -20,7 +20,7 @@ We ask how strongly health and well-being are associated across the
 studies included in the selected `HealthWellbeing` dataset version.
 The input consists of study summaries from the teaching example in
 *Doing Meta-Analysis with R: A Hands-On Guide*.
-[Section 4.2.4, Correlations](https://doing-meta.guide/pooling-es#correlations)
+[Section 4.2.4, Correlations](https://doing-meta.guide/pooling-es#pooling-cor)
 
 ```{r health-report-input, include = FALSE, cache = FALSE}
 # The summary path is relative to the project root, wherever Quarto runs.

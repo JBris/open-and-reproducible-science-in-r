@@ -9,7 +9,7 @@ Trace VERSION and UTC BUILD_DATE through image tags, Dockerfile paths, and label
 release tags may differ. Preserve Rocker's /init and the Binder-specific image.
 Check that TinyTeX preparation uses the renderer user and stays before project
 copies and volatile metadata. Verify all book chapters are copied into images.
-Check root-level community links and keep draft material out of site navigation.
+Check root-level community links and book navigation.
 Inspect the actual bootstrap and lockfile before claiming a dependency is
 available. Successful syntax checks do not establish that the analysis can
 run. Check HTML and PDF evidence when book output changes.

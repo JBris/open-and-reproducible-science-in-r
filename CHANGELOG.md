@@ -77,7 +77,7 @@
 
 - Describe the workshop archive through its concept DOI, which cites all
   versions and resolves to the latest one, in the opening, the archiving
-  checkpoint, the README, and the draft plans.
+  checkpoint, and the README.
 - Remove the unused `R/dummy.R` and `pipelines/_targets_dummy.R`
   placeholders, their mentions in the agent instructions, and the `R/` copy
   in both images.
@@ -94,12 +94,10 @@
   exercise, because recovery no longer restores the report.
 - Mention the opening Git activity in the session overview. Drop the
   retrieval date from the notes for the commit-pinned teaching snapshot.
-- Update the simulated review record and the draft plan's checklist to
-  match the changes made since.
+- Record the outcomes of the fixes from the simulated attendee review.
 - Use the coordinator's Massey University address for conduct reports in the
   contribution guidelines.
-- Align the draft plan's FAIR learning objective with the introduction and
-  README.
+- Align the FAIR learning objective across the workshop materials.
 
 ## [0.7.0] - 2026-11-22
 
@@ -133,7 +131,8 @@
 - Add a hands-on lesson on modifying the analysis and reproducing the results.
 - Add a supplementary `synthpop` exercise that pools the original and synthetic study summaries.
 - Add an AIMOS2026 attendee subagent for Claude Code and Codex. It critiques workshop material from a participant's perspective without editing files.
-- Record a simulated attendee review of the workshop revision in `draft/`. Record the outcome of the selected fixes in the review.
+- Document a simulated attendee review of the workshop revision and the
+  outcomes of the selected fixes.
 - Add prepared metadata and a reviewed JSON-LD record for the
   `HealthWellbeing` snapshot. Show the full record in the FAIR lesson and
   lock `rfair` and its dependencies.
@@ -167,7 +166,7 @@
   affiliation with the current programme, and update the agent instructions
   for the implemented exercises and the MyBinder copy without Git history.
 - Read the report's pipeline summary relative to the project root, so reports render from the project root without an execution-directory option.
-- Revise the introduction, landing page, README, draft teaching plan, and page plan for the final programme.
+- Revise the introduction, landing page, and README for the final programme.
 - Refresh the published HTML book and PDF for the revised programme.
 
 ## [0.5.1] - 2026-11-20

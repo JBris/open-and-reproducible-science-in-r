@@ -1,0 +1,181 @@
+---
+title: "Test the analysis before sharing it"
+subtitle: "Hands-on · testthat"
+editor: source
+editor_options:
+  chunk_output_type: inline
+---
+
+## Introduction
+
+In this exercise, use five tests to check the
+`HealthWellbeing` summary behind your Quarto report. Then change the
+variance estimator and see which results still pass. Start with the
+full dataset and the REML analysis from the pipeline lesson.
+
+::: callout-tip
+## Get back on track
+
+If the summary or selection file is missing, or you need to restore
+the full-data REML run, open the
+[pipeline lesson](05_targets.qmd#introduction) and follow its
+**Get back on track** instructions. If you already rendered a report,
+render it again so it uses the rebuilt summary.
+:::
+
+## Step 1: copy the test file
+
+R packages conventionally store tests in `tests/testthat/`. In this
+workshop project, use `workspace/tests/` for your test files. Run
+this chunk in the **R Console** to copy the supplied tests there.
+Rerunning the chunk keeps any edits you make to your copy.
+
+```{r health-testing-copy, eval = FALSE}
+withr::with_dir(
+  here::here(),
+  source("pipelines/workshop_support.R")
+)
+pipeline_script <- here::here("workspace", "_targets.R")
+pipeline_store <- here::here(workshop_output_dir(), "_targets")
+
+test_dir <- here::here("workspace", "tests")
+test_file <- here::here(test_dir, "test-health-wellbeing.R")
+test_template <- here::here(
+  "pipelines", "exercise", "test-health-wellbeing.R"
+)
+
+dir.create(test_dir, recursive = TRUE, showWarnings = FALSE)
+if (!file.exists(test_file)) {
+  file.copy(test_template, test_file)
+}
+```
+
+Open `workspace/tests/test-health-wellbeing.R` in RStudio. The file
+reads the pipeline summary, the selected pin version and the supplied
+reference summary from disk.
+Each `testthat::test_that()` block names a test.
+
+-   The full teaching dataset contributes 29 studies.
+-   The version recorded in the summary matches the selected pin.
+-   The pooled correlation is finite and between −1 and 1.
+-   The pooled correlation lies within both confidence interval bounds.
+-   The pooled correlation and both interval bounds agree with the
+    reference to a comparison tolerance of `1e-6`.
+
+```{r health-testing-edit-tests, eval = FALSE}
+file.edit(
+  test_file
+)
+```
+
+The reference CSV is in `pipelines/exercise/reference/`. It comes from
+running the completed pipeline on the full teaching snapshot with
+Fisher’s z, REML and a 95% Hartung–Knapp confidence interval. The
+numerical test compares those results. The pin test checks your own
+session’s version identifier, which can differ between sessions.
+
+```{r health-testing-reference-csv, eval = FALSE}
+read.csv(
+  here::here("pipelines", "exercise", "reference", "meta-summary.csv")
+) |>
+  tidyr::pivot_longer(
+    cols = everything(),
+    names_to = "field",
+    values_to = "value",
+    values_transform = list(value = as.character)
+  )
+```
+
+## Step 2: run the test suite
+
+`testthat::test_dir()` finds the `test-*.R` files in the directory
+and runs them together. Run this in the **R Console**:
+
+```{r health-testing-run, eval = FALSE}
+testthat::test_dir(
+  here::here("workspace", "tests"),
+  reporter = "progress"
+)
+```
+
+We should see 8 passes; one pass per expectation in the test suite. A test can contain more
+than one expectation.
+
+## Step 3: change the estimator and rerun {#compare-estimators}
+
+In the `fit` target in `workspace/_targets.R`, change
+`method.tau = "REML"` to `method.tau = "DL"` and save the file. DL stands for DerSimonian–Laird.
+
+```{r health-targets-edit-file, include = TRUE, echo = TRUE, eval = FALSE}
+file.edit(
+  pipeline_script
+)
+```
+
+Keep the dataset and other settings the same.
+
+```{r health-testing-estimator, eval = FALSE}
+targets::tar_outdated(script = pipeline_script, store = pipeline_store)
+targets::tar_make(script = pipeline_script, store = pipeline_store)
+```
+
+Rerun our set of tests:
+
+```{r health-testing-run-again, eval = FALSE}
+testthat::test_dir(
+  here::here("workspace", "tests"),
+  reporter = "progress"
+)
+```
+
+7 expectations should pass but the reference comparison should fail as we are no longer fitting the mixed effect model with REML.
+
+View the fields listed in the failure report, then compare their values in the output and
+reference CSVs.
+
+```{r health-testing-reference-csv-again, eval = FALSE}
+read.csv(
+  here::here("pipelines", "exercise", "reference", "meta-summary.csv")
+) |>
+  dplyr::select(c("pooled_r", "ci_lower", "ci_upper")) |>
+  tidyr::pivot_longer(
+    cols = everything(),
+    names_to = "field",
+    values_to = "value",
+    values_transform = list(value = as.character)
+  )
+```
+
+Restore `method.tau = "REML"`.
+
+```{r health-targets-edit-file-again, include = TRUE, echo = TRUE, eval = FALSE}
+file.edit(
+  pipeline_script
+)
+```
+
+Then rerun the pipeline and tests to recover the baseline.
+
+```{r health-testing-estimator-again, eval = FALSE}
+targets::tar_outdated(script = pipeline_script, store = pipeline_store)
+targets::tar_make(script = pipeline_script, store = pipeline_store)
+
+testthat::test_dir(
+  here::here("workspace", "tests"),
+  reporter = "progress"
+)
+```
+
+In brief, our statistical results can differ from a reference when the method for model fitting changes.
+
+## Checkpoint {#testing-checkpoint}
+
+You can use the test report to explain why the DL run passes the
+consistency checks and differs from the REML reference. Next, decide
+which materials a colleague would need to rerun and check the analysis.
+[GitHub releases, Zenodo and archiving](08_archiving.qmd)
+
+## Further reading
+
+- [Writing a named test with testthat](https://testthat.r-lib.org/reference/test_that.html).
+- [Running all tests in a directory](https://testthat.r-lib.org/reference/test_dir.html).

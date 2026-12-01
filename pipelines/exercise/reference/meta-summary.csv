@@ -1,0 +1,2 @@
+raw_md5,data_scope,studies,effect_scale,tau_method,interval_method,confidence_level,r_version,meta_version,pooled_r,ci_lower,ci_upper
+0d74964b0b7168379a2b015cb648b326,all,29,ZCOR,REML,HK,0.95,4.4.1,9.0-0,0.363191197328003,0.309239359394488,0.414812607799912

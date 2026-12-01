@@ -23,12 +23,21 @@ We use the **FAIR** principles to document the `HealthWellbeing` teaching snapsh
 
 ## Describe the snapshot with dataspice {#create-fair-metadata}
 
-Four prepared CSV files under `data/metadata/health-wellbeing/` record the title and licence, creator, download link, and variables. `n` in `attributes.csv` (line 4) says that each row of the data describes **one study** and `n` is the sample size within that study. The teaching snapshot has 29 rows and five variables [@healthwellbeing].
+Four prepared CSV files under `data/metadata/health-wellbeing/` record the title and licence, creator, download link, and variables.
 
-```{r health-dataspice-export-edit, eval = FALSE}
-file.edit(
-  here::here("data", "metadata", "health-wellbeing", "attributes.csv")
+```{r health-dataspice-export-list-files, eval = TRUE}
+list.files(
+  here::here("data", "metadata", "health-wellbeing")
 )
+```
+
+`n` in `attributes.csv` (line 4) says that each row of the data describes **one study** and `n` is the sample size within that study. The teaching snapshot has 29 rows and five variables [@healthwellbeing].
+
+```{r health-dataspice-export-view-csv, eval = FALSE}
+read.csv(
+  here::here("data", "metadata", "health-wellbeing", "attributes.csv")
+) |>
+  dplyr::select(-fileName)
 ```
 
 *dataspice* combines the CSV files into a Schema.org JSON-LD record [@dataspice]. The excerpt shows the title, licence, download link, and variables, so you can see that its meaning and unit survive the export.
@@ -86,6 +95,7 @@ First, assess the `HealthWellbeing.rda` file:
 metadata_file <- here::here("data", "metadata", "health-wellbeing", "dataspice.json")
 metadata <- jsonlite::read_json(metadata_file)
 snapshot_url <- metadata$distribution[[1L]]$contentUrl
+
 baseline <- rfair::assess_fair(
   snapshot_url, metric_version = "0.8", timeout = 6, max_time = 30
 )

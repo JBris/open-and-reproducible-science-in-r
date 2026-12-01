@@ -86,7 +86,7 @@ div.csl-indent {
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
 <link href="../../pages/workshop/09_discussion.html" rel="next">
-<link href="../../pages/workshop/07_modify_and_reproduce.html" rel="prev">
+<link href="../../pages/workshop/07_testing.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
@@ -270,8 +270,8 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../pages/workshop/07_modify_and_reproduce.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Modify the analysis and reproduce the results</span></span></a>
+  <a href="../../pages/workshop/07_testing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Test the analysis before sharing it</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -410,7 +410,7 @@ div.csl-indent {
 
 <section id="introduction" class="level2" data-number="12.1">
 <h2 data-number="12.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">12.1</span> Introduction</h2>
-<p>In this overview, we start from the report you just updated. We work out what a colleague would need to rerun it, then see how a GitHub release and an archived Zenodo record keep those materials together and citable. We finish with what to do when the data cannot be shared.</p>
+<p>In this overview, we start with the report you rendered and the checks you ran on its summary. We work out what a colleague would need to rerun the analysis and its checks, then see how a GitHub release and an archived Zenodo record keep those materials together and citable. We finish with what to do when the data cannot be shared.</p>
 <p><strong>Question for the room.</strong> Think of the report you just rendered. What would a colleague need to rerun it exactly and get the same numbers?</p>
 <p>Answers below:</p>
 </section>
@@ -418,11 +418,6 @@ div.csl-indent {
 <h2 data-number="12.2" class="anchored" data-anchor-id="decide-what-to-archive"><span class="header-section-number">12.2</span> Decide what to archive</h2>
 <p>Each part of <code>workspace/report.html</code> points to files a colleague would need.</p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>In your report</th>
@@ -437,21 +432,26 @@ div.csl-indent {
 <td>Track the project-root marker and report source. Attach the summary and the rendered HTML.</td>
 </tr>
 <tr class="even">
+<td>Checks on the summary</td>
+<td>The <a href="../../pages/workshop/07_testing.html#step-1-copy-the-test-file">test code and reference summary</a></td>
+<td>Track both files so a colleague can run the same checks.</td>
+</tr>
+<tr class="odd">
 <td>Pipeline script MD5, variance estimator, and interval method</td>
 <td><code>workspace/_targets.R</code>, plus the support and preparation scripts it relies on</td>
 <td>Track.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Upstream snapshot, raw and selected input MD5s, and inclusion rule</td>
 <td>The data source and upstream notice in <code>data/raw/</code>, and the dataset metadata</td>
 <td>Track. Attach any FAIR assessment record.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Dataset and predictive model pin versions</td>
 <td><code>analysis-data-version.txt</code>, <code>dataset-versions.csv</code>, <code>predictive-model-version.txt</code>, and the pins</td>
 <td>Attach the version files. Attach the pins if permitted and needed to preserve the exact stored versions.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>R and <em>meta</em> versions</td>
 <td><code>renv.lock</code>, the Dockerfile or image reference, and the session record</td>
 <td>Track the lockfile and Dockerfile. Attach the session record.</td>
@@ -520,7 +520,7 @@ div.csl-indent {
 </section>
 <section id="zenodo-github-integration" class="level2" data-number="12.7">
 <h2 data-number="12.7" class="anchored" data-anchor-id="zenodo-github-integration"><span class="header-section-number">12.7</span> After the workshop: archive your own releases</h2>
-<p>To archive releases of your own repository, follow Zenodo’s <a href="https://help.zenodo.org/docs/github/enable-repository/">Enable a repository guide</a>:</p>
+<p>To archive releases of your own repository, follow Zenodo’s <a href="https://help.zenodo.org/docs/vcs/enable-repository/">Enable a repository guide</a>:</p>
 <ol type="1">
 <li>Connect your GitHub account to Zenodo if it is not already linked.</li>
 <li>In Zenodo’s profile menu, select <strong>GitHub</strong>.</li>
@@ -550,7 +550,7 @@ GitHub. n.d. <span>“Referencing and Citing Content.”</span> <a href="https:/
 Sofi-Mahmudi, Ahmad. 2026. <em><span class="nocase">rfair</span>: Assess the <span>FAIR</span>ness of Research Data Objects and Software</em>. <a href="https://cran.r-project.org/package=rfair">https://cran.r-project.org/package=rfair</a>.
 </div>
 <div id="ref-zenodo-enable-repository" class="csl-entry" role="listitem">
-Zenodo. n.d.a. <span>“Enable a Repository.”</span> <a href="https://help.zenodo.org/docs/github/enable-repository/">https://help.zenodo.org/docs/github/enable-repository/</a>.
+Zenodo. n.d.a. <span>“Enable a Repository.”</span> <a href="https://help.zenodo.org/docs/vcs/enable-repository/">https://help.zenodo.org/docs/vcs/enable-repository/</a>.
 </div>
 <div id="ref-zenodo-manage-versions" class="csl-entry" role="listitem">
 ———. n.d.b. <span>“Manage Versions.”</span> <a href="https://help.zenodo.org/docs/deposit/manage-versions/">https://help.zenodo.org/docs/deposit/manage-versions/</a>.
@@ -1128,8 +1128,8 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../../pages/workshop/07_modify_and_reproduce.html" class="pagination-link" aria-label="Modify the analysis and reproduce the results">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Modify the analysis and reproduce the results</span></span>
+      <a href="../../pages/workshop/07_testing.html" class="pagination-link" aria-label="Test the analysis before sharing it">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Test the analysis before sharing it</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

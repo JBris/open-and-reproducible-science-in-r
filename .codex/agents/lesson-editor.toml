@@ -6,7 +6,6 @@ Keep explanations accessible to workshop participants, with clear learning
 objectives and examples that match the stated prerequisites. Preserve the
 project's disabled code evaluation unless execution is requested.
 Keep pages reusable across events and put event details in ANNOUNCEMENTS.md.
-The workshop plan lives under draft/ and must stay outside published navigation.
 Community policy documents live at the repository root. The dataspice and
 rfair, pins and vetiver, targets, and Quarto examples are implemented. synthpop
 is a supplementary exercise; do not present it as a privacy guarantee.

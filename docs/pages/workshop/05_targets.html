@@ -270,8 +270,8 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../pages/workshop/07_modify_and_reproduce.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Modify the analysis and reproduce the results</span></span></a>
+  <a href="../../pages/workshop/07_testing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Test the analysis before sharing it</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -380,7 +380,7 @@ div.csl-indent {
   <li><a href="#step-2-run-the-pipeline-before-completing-it" id="toc-step-2-run-the-pipeline-before-completing-it" class="nav-link" data-scroll-target="#step-2-run-the-pipeline-before-completing-it"><span class="header-section-number">9.4</span> Step 2: run the pipeline before completing it</a></li>
   <li><a href="#step-3-complete-the-two-gaps" id="toc-step-3-complete-the-two-gaps" class="nav-link" data-scroll-target="#step-3-complete-the-two-gaps"><span class="header-section-number">9.5</span> Step 3: complete the two gaps</a></li>
   <li><a href="#check-dependencies" id="toc-check-dependencies" class="nav-link" data-scroll-target="#check-dependencies"><span class="header-section-number">9.6</span> Step 4: inspect the graph and run the pipeline</a></li>
-  <li><a href="#step-5-run-it-again" id="toc-step-5-run-it-again" class="nav-link" data-scroll-target="#step-5-run-it-again"><span class="header-section-number">9.7</span> Step 5: run it again</a></li>
+  <li><a href="#predict-the-rebuild" id="toc-predict-the-rebuild" class="nav-link" data-scroll-target="#predict-the-rebuild"><span class="header-section-number">9.7</span> Step 5: predict what rebuilds</a></li>
   <li><a href="#targets-checkpoint" id="toc-targets-checkpoint" class="nav-link" data-scroll-target="#targets-checkpoint"><span class="header-section-number">9.8</span> Checkpoint</a></li>
   <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">9.9</span> Further reading</a></li>
   </ul>
@@ -497,16 +497,15 @@ Every target and its dependencies
 dataset_file, data_version -&gt; data_provenance
 studies, data_provenance, data_version -&gt; predictive_model -&gt; model_pin_files -&gt; model_version
 fit, data_provenance, data_version, model_version, pipeline_file -&gt; result -&gt; summary_file</code></pre>
-<p><code>version_file</code>, <code>dataset_file</code>, and <code>summary_file</code> are file targets: <em>targets</em> tracks the contents of the selection file, the pinned RDS file, and the summary CSV. <code>pipeline_file</code> tracks the analysis script and its checksum.</p>
+<p><code>version_file</code>, <code>dataset_file</code>, and <code>summary_file</code> are file targets: <em>targets</em> tracks the contents of the selection file, the pinned RDS file, and the summary CSV. <code>pipeline_file</code> tracks the analysis script and its hash.</p>
 </div>
 </div>
 </div>
-<p>The model uses the raw Pearson correlations and study sample sizes. <em>meta</em> transforms each correlation to Fisher’s z scale and pools the effects with a random-effects model. We use restricted maximum likelihood (REML) to estimate between-study variance and the Hartung–Knapp method for the 95% confidence interval of the pooled correlation. The summary converts the estimate and limits back to the correlation scale. It also records between-study heterogeneity and a 95% prediction interval, which the report lesson explains.</p>
-<p>This model treats study summaries as independent and assumes their correlations address a comparable association. Differences in populations, measures, and sampling limit interpretation. This is a worked example of pooling reported effects from the supplied studies <span class="citation" data-cites="harrer2021">(<a href="../4_references.html#ref-harrer2021" role="doc-biblioref">Harrer et al. 2021, sec. 4.2.4</a>)</span>.</p>
+<p>The model uses the raw Pearson correlations and study sample sizes. <em>meta</em> transforms each correlation to Fisher’s z scale and pools the effects with a random-effects model. We use restricted maximum likelihood (REML) to estimate between-study variance. It also records between-study heterogeneity and a 95% prediction interval, which the report lesson explains.</p>
 </section>
 <section id="step-1-copy-the-workbook-pipeline" class="level2" data-number="9.3">
 <h2 data-number="9.3" class="anchored" data-anchor-id="step-1-copy-the-workbook-pipeline"><span class="header-section-number">9.3</span> Step 1: copy the workbook pipeline</h2>
-<p>Run this code. It loads the <em>targets</em> functions and copies the partially completed template to <code>workspace/_targets.R</code>, your own working copy. The copy is only made if it does not exist yet, so rerunning the chunk keeps your edits. Git ignores the <code>workspace/</code> folder, so the supplied template stays unchanged.</p>
+<p>Run this code. It loads the <em>targets</em> functions and copies the partially completed template to <code>workspace/_targets.R</code>, your own working copy. The copy is only made if it does not exist yet, so rerunning the chunk keeps your edits.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>withr<span class="sc">::</span><span class="fu">with_dir</span>(</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  here<span class="sc">::</span><span class="fu">here</span>(),</span>
@@ -519,34 +518,31 @@ fit, data_provenance, data_version, model_version, pipeline_file -&gt; result -&
 <span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="fu">invisible</span>(<span class="fu">loadNamespace</span>(<span class="st">"visNetwork"</span>)) <span class="co"># Load the graph display package quietly.</span></span>
 <span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>withr<span class="sc">::</span><span class="fu">with_dir</span>(</span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  here<span class="sc">::</span><span class="fu">here</span>(),</span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">source</span>(<span class="st">"pipelines/workshop_support.R"</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>workshop_dir <span class="ot">&lt;-</span> <span class="fu">workshop_output_dir</span>()</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>pipeline_template <span class="ot">&lt;-</span> here<span class="sc">::</span><span class="fu">here</span>(</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  <span class="st">"pipelines"</span>, <span class="st">"exercise"</span>, <span class="st">"_targets_health_wellbeing.R"</span></span>
 <span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>workshop_dir <span class="ot">&lt;-</span> <span class="fu">workshop_output_dir</span>()</span>
-<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>pipeline_template <span class="ot">&lt;-</span> here<span class="sc">::</span><span class="fu">here</span>(</span>
-<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>  <span class="st">"pipelines"</span>, <span class="st">"exercise"</span>, <span class="st">"_targets_health_wellbeing.R"</span></span>
-<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>pipeline_script <span class="ot">&lt;-</span> here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"workspace"</span>, <span class="st">"_targets.R"</span>)</span>
-<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>pipeline_store <span class="ot">&lt;-</span> here<span class="sc">::</span><span class="fu">here</span>(workshop_dir, <span class="st">"_targets"</span>)</span>
-<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"workspace"</span>), <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(pipeline_script)) {</span>
-<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">file.copy</span>(pipeline_template, pipeline_script)</span>
-<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>pipeline_script <span class="ot">&lt;-</span> here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"workspace"</span>, <span class="st">"_targets.R"</span>)</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>pipeline_store <span class="ot">&lt;-</span> here<span class="sc">::</span><span class="fu">here</span>(workshop_dir, <span class="st">"_targets"</span>)</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"workspace"</span>), <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(pipeline_script)) {</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">file.copy</span>(pipeline_template, pipeline_script)</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="step-2-run-the-pipeline-before-completing-it" class="level2" data-number="9.4">
 <h2 data-number="9.4" class="anchored" data-anchor-id="step-2-run-the-pipeline-before-completing-it"><span class="header-section-number">9.4</span> Step 2: run the pipeline before completing it</h2>
-<p>Open <code>workspace/_targets.R</code> in RStudio and read the numbered steps. Then draw the dependency graph and try to run the pipeline.</p>
+<p>Try to run the pipeline and draw its dependency graph.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tar_visnetwork</span>(</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">script =</span> pipeline_script,</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">store =</span> pipeline_store,</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">targets_only =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">outdated =</span> <span class="cn">TRUE</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="fu">tar_make</span>(<span class="at">script =</span> pipeline_script, <span class="at">store =</span> pipeline_store)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tar_make</span>(<span class="at">script =</span> pipeline_script, <span class="at">store =</span> pipeline_store)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">tar_visnetwork</span>(</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">script =</span> pipeline_script,</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">store =</span> pipeline_store,</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">targets_only =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">outdated =</span> <span class="cn">TRUE</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Nothing connects <code>result</code> to <code>summary_file</code> and the <code>fit</code> step has thrown an error. The run stops at a TODO placeholder.</p>
 </section>
@@ -563,6 +559,7 @@ fit, data_provenance, data_version, model_version, pipeline_file -&gt; result -&
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  pipeline_script</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
+<p>Answers below.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -615,25 +612,26 @@ Solution to TODO 2
 <span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">outdated =</span> <span class="cn">FALSE</span></span>
 <span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<p>On the first complete run, targets with new or changed inputs report that they completed. <em>targets</em> saves every result in the pipeline store, here <code>outputs/health-wellbeing/_targets</code>, and <code>tar_read()</code> loads a saved result without rerunning anything.</p>
+<p>On the first complete run, targets with new or changed inputs report that they completed. <em>targets</em> saves every result in a pipeline store, such that completed steps won’t rerun unless their dependencies change.</p>
 </section>
-<section id="step-5-run-it-again" class="level2" data-number="9.7">
-<h2 data-number="9.7" class="anchored" data-anchor-id="step-5-run-it-again"><span class="header-section-number">9.7</span> Step 5: run it again</h2>
-<p>Run the pipeline a second time and ask which targets are outdated.</p>
+<section id="predict-the-rebuild" class="level2" data-number="9.7">
+<h2 data-number="9.7" class="anchored" data-anchor-id="predict-the-rebuild"><span class="header-section-number">9.7</span> Step 5: predict what rebuilds</h2>
+<p>Run the pipeline again and observe the results:</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tar_make</span>(<span class="at">script =</span> pipeline_script, <span class="at">store =</span> pipeline_store)</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tar_visnetwork</span>(</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">script =</span> pipeline_script,</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">store =</span> pipeline_store,</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">targets_only =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">outdated =</span> <span class="cn">FALSE</span></span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">tar_visnetwork</span>(</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">script =</span> pipeline_script,</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">store =</span> pipeline_store,</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">targets_only =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">outdated =</span> <span class="cn">FALSE</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<p>Nothing runs, and no target is outdated. <em>targets</em> reruns a step only when its code, its upstream targets, or its tracked files change.</p>
+<p>All of the pipeline steps are skipped. Steps will only be re-executed if the state of their dependencies change.</p>
 </section>
 <section id="targets-checkpoint" class="level2" data-number="9.8">
 <h2 data-number="9.8" class="anchored" data-anchor-id="targets-checkpoint"><span class="header-section-number">9.8</span> Checkpoint</h2>
-<p>Refer to the bottom two steps of <code>workspace/_targets.R</code>. We have fitted a mixed-effect meta-analysis model and written the results to a CSV file: <code>outputs/health-wellbeing/meta-summary.csv</code>.</p>
+<p>The last two targets in <code>workspace/_targets.R</code> summarise the random-effects meta-analysis and write <code>outputs/health-wellbeing/meta-summary.csv</code>.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">read.csv</span>(here<span class="sc">::</span><span class="fu">here</span>(</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"outputs"</span>, <span class="st">"health-wellbeing"</span>, <span class="st">"meta-summary.csv"</span></span>
@@ -658,9 +656,6 @@ Solution to TODO 2
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
-<div id="ref-harrer2021" class="csl-entry" role="listitem">
-Harrer, Mathias, Pim Cuijpers, Toshi A. Furukawa, and David D. Ebert. 2021. <em>Doing Meta-Analysis with <span>R</span>: A Hands-on Guide</em>. Chapman; Hall/CRC. <a href="https://doi.org/10.1201/9781003107347">https://doi.org/10.1201/9781003107347</a>.
-</div>
 <div id="ref-targets-manual" class="csl-entry" role="listitem">
 Landau, Will. n.d. <span>“The <span class="nocase">targets</span> <span>R</span> Package User Manual.”</span> <a href="https://books.ropensci.org/targets/">https://books.ropensci.org/targets/</a>.
 </div>

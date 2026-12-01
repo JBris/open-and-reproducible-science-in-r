@@ -8,7 +8,7 @@
 
 <meta name="description" content="Content for the Open and Reproducible Science in R workshop.">
 
-<title>11&nbsp; Modify the analysis and reproduce the results – Open and Reproducible Science in R</title>
+<title>11&nbsp; Test the analysis before sharing it – Open and Reproducible Science in R</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -55,27 +55,7 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-/* CSS for citations */
-div.csl-bib-body { }
-div.csl-entry {
-  clear: both;
-  margin-bottom: 0em;
-}
-.hanging-indent div.csl-entry {
-  margin-left:2em;
-  text-indent:-2em;
-}
-div.csl-left-margin {
-  min-width:2em;
-  float:left;
-}
-div.csl-right-inline {
-  margin-left:2em;
-  padding-left:1em;
-}
-div.csl-indent {
-  margin-left: 2em;
-}</style>
+</style>
 
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -139,10 +119,10 @@ div.csl-indent {
 
 
 <link rel="stylesheet" href="../../styles.css">
-<meta property="og:title" content="11&nbsp; Modify the analysis and reproduce the results – Open and Reproducible Science in R">
+<meta property="og:title" content="11&nbsp; Test the analysis before sharing it – Open and Reproducible Science in R">
 <meta property="og:description" content="Content for the Open and Reproducible Science in R workshop.">
 <meta property="og:site_name" content="Open and Reproducible Science in R">
-<meta name="twitter:title" content="11&nbsp; Modify the analysis and reproduce the results – Open and Reproducible Science in R">
+<meta name="twitter:title" content="11&nbsp; Test the analysis before sharing it – Open and Reproducible Science in R">
 <meta name="twitter:description" content="Content for the Open and Reproducible Science in R workshop.">
 <meta name="twitter:card" content="summary">
 </head>
@@ -156,7 +136,7 @@ div.csl-indent {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../pages/workshop/00_preparation.html">Workshop</a></li><li class="breadcrumb-item"><a href="../../pages/workshop/07_modify_and_reproduce.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Modify the analysis and reproduce the results</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../pages/workshop/00_preparation.html">Workshop</a></li><li class="breadcrumb-item"><a href="../../pages/workshop/07_testing.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Test the analysis before sharing it</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -270,8 +250,8 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../pages/workshop/07_modify_and_reproduce.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Modify the analysis and reproduce the results</span></span></a>
+  <a href="../../pages/workshop/07_testing.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Test the analysis before sharing it</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -375,10 +355,10 @@ div.csl-indent {
    
   <ul>
   <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">11.1</span> Introduction</a></li>
-  <li><a href="#step-1-rebuild-from-your-selected-input" id="toc-step-1-rebuild-from-your-selected-input" class="nav-link" data-scroll-target="#step-1-rebuild-from-your-selected-input"><span class="header-section-number">11.2</span> Step 1: rebuild from your selected input</a></li>
-  <li><a href="#step-2-make-a-change-and-predict-the-rebuild" id="toc-step-2-make-a-change-and-predict-the-rebuild" class="nav-link" data-scroll-target="#step-2-make-a-change-and-predict-the-rebuild"><span class="header-section-number">11.3</span> Step 2: make a change and predict the rebuild</a></li>
-  <li><a href="#step-3-update-the-report" id="toc-step-3-update-the-report" class="nav-link" data-scroll-target="#step-3-update-the-report"><span class="header-section-number">11.4</span> Step 3: update the report</a></li>
-  <li><a href="#modify-checkpoint" id="toc-modify-checkpoint" class="nav-link" data-scroll-target="#modify-checkpoint"><span class="header-section-number">11.5</span> Checkpoint</a></li>
+  <li><a href="#step-1-copy-the-test-file" id="toc-step-1-copy-the-test-file" class="nav-link" data-scroll-target="#step-1-copy-the-test-file"><span class="header-section-number">11.2</span> Step 1: copy the test file</a></li>
+  <li><a href="#step-2-run-the-test-suite" id="toc-step-2-run-the-test-suite" class="nav-link" data-scroll-target="#step-2-run-the-test-suite"><span class="header-section-number">11.3</span> Step 2: run the test suite</a></li>
+  <li><a href="#compare-estimators" id="toc-compare-estimators" class="nav-link" data-scroll-target="#compare-estimators"><span class="header-section-number">11.4</span> Step 3: change the estimator and rerun</a></li>
+  <li><a href="#testing-checkpoint" id="toc-testing-checkpoint" class="nav-link" data-scroll-target="#testing-checkpoint"><span class="header-section-number">11.5</span> Checkpoint</a></li>
   <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">11.6</span> Further reading</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/JBris/open-and-reproducible-science-in-r/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
@@ -386,10 +366,10 @@ div.csl-indent {
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../pages/workshop/00_preparation.html">Workshop</a></li><li class="breadcrumb-item"><a href="../../pages/workshop/07_modify_and_reproduce.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Modify the analysis and reproduce the results</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../pages/workshop/00_preparation.html">Workshop</a></li><li class="breadcrumb-item"><a href="../../pages/workshop/07_testing.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Test the analysis before sharing it</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Modify the analysis and reproduce the results</span></h1>
-<p class="subtitle lead">Hands-on · targets and Quarto</p>
+<h1 class="title"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Test the analysis before sharing it</span></h1>
+<p class="subtitle lead">Hands-on · testthat</p>
 </div>
 
 
@@ -408,7 +388,7 @@ div.csl-indent {
 
 <section id="introduction" class="level2" data-number="11.1">
 <h2 data-number="11.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">11.1</span> Introduction</h2>
-<p>In this activity, reproduce the summary in your prepared environment, then change a model setting and predict which targets will run. Continue with your completed <code>workspace/_targets.R</code> and <code>workspace/report.qmd</code>, starting from the full dataset and REML.</p>
+<p>In this exercise, use five tests to check the <code>HealthWellbeing</code> summary behind your Quarto report. Then change the variance estimator and see which results still pass. Start with the full dataset and the REML analysis from the pipeline lesson.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -419,88 +399,133 @@ Get back on track
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Run this from the project root if you need to rebuild the starting summary or repeat the exercise after changing the dataset or estimator. Recovery selects the full 29-study dataset, backs up your working pipeline in <code>workspace/</code>, and runs the reference pipeline with REML. If you lost your report, copy your saved <code>report.qmd</code> back into <code>workspace/</code> or complete the <a href="../../pages/workshop/06_quarto.html">Quarto report exercise</a> before continuing.</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>withr<span class="sc">::</span><span class="fu">with_dir</span>(</span>
+<p>If the summary or selection file is missing, or you need to restore the full-data REML run, open the <a href="../../pages/workshop/05_targets.html#introduction">pipeline lesson</a> and follow its <strong>Get back on track</strong> instructions. If you already rendered a report, render it again so it uses the rebuilt summary.</p>
+</div>
+</div>
+</section>
+<section id="step-1-copy-the-test-file" class="level2" data-number="11.2">
+<h2 data-number="11.2" class="anchored" data-anchor-id="step-1-copy-the-test-file"><span class="header-section-number">11.2</span> Step 1: copy the test file</h2>
+<p>R packages conventionally store tests in <code>tests/testthat/</code>. In this workshop project, use <code>workspace/tests/</code> for your test files. Run this chunk in the <strong>R Console</strong> to copy the supplied tests there. Rerunning the chunk keeps any edits you make to your copy.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>withr<span class="sc">::</span><span class="fu">with_dir</span>(</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  here<span class="sc">::</span><span class="fu">here</span>(),</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">source</span>(<span class="st">"pipelines/recover_workshop.R"</span>)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">source</span>(<span class="st">"pipelines/workshop_support.R"</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>pipeline_script <span class="ot">&lt;-</span> here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"workspace"</span>, <span class="st">"_targets.R"</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>pipeline_store <span class="ot">&lt;-</span> here<span class="sc">::</span><span class="fu">here</span>(<span class="fu">workshop_output_dir</span>(), <span class="st">"_targets"</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>test_dir <span class="ot">&lt;-</span> here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"workspace"</span>, <span class="st">"tests"</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>test_file <span class="ot">&lt;-</span> here<span class="sc">::</span><span class="fu">here</span>(test_dir, <span class="st">"test-health-wellbeing.R"</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>test_template <span class="ot">&lt;-</span> here<span class="sc">::</span><span class="fu">here</span>(</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="st">"pipelines"</span>, <span class="st">"exercise"</span>, <span class="st">"test-health-wellbeing.R"</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(test_dir, <span class="at">recursive =</span> <span class="cn">TRUE</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(test_file)) {</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">file.copy</span>(test_template, test_file)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
+<p>Open <code>workspace/tests/test-health-wellbeing.R</code> in RStudio. The file reads the pipeline summary, the selected pin version and the supplied reference summary from disk. Each <code>testthat::test_that()</code> block names a test.</p>
+<ul>
+<li>The full teaching dataset contributes 29 studies.</li>
+<li>The version recorded in the summary matches the selected pin.</li>
+<li>The pooled correlation is finite and between −1 and 1.</li>
+<li>The pooled correlation lies within both confidence interval bounds.</li>
+<li>The pooled correlation and both interval bounds agree with the reference to a comparison tolerance of <code>1e-6</code>.</li>
+</ul>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">file.edit</span>(</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  test_file</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>The reference CSV is in <code>pipelines/exercise/reference/</code>. It comes from running the completed pipeline on the full teaching snapshot with Fisher’s z, REML and a 95% Hartung–Knapp confidence interval. The numerical test compares those results. The pin test checks your own session’s version identifier, which can differ between sessions.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">read.csv</span>(</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"pipelines"</span>, <span class="st">"exercise"</span>, <span class="st">"reference"</span>, <span class="st">"meta-summary.csv"</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">cols =</span> <span class="fu">everything</span>(),</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="st">"field"</span>,</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_to =</span> <span class="st">"value"</span>,</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_transform =</span> <span class="fu">list</span>(<span class="at">value =</span> as.character)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="step-1-rebuild-from-your-selected-input" class="level2" data-number="11.2">
-<h2 data-number="11.2" class="anchored" data-anchor-id="step-1-rebuild-from-your-selected-input"><span class="header-section-number">11.2</span> Step 1: rebuild from your selected input</h2>
-<p>Compare your current <code>meta-summary.csv</code> file with a new rebuild in the same environment and with the same local board by re-running the targets pipeline.</p>
-<p>The <code>identical()</code> function will compare the new summary with the old.</p>
+<section id="step-2-run-the-test-suite" class="level2" data-number="11.3">
+<h2 data-number="11.3" class="anchored" data-anchor-id="step-2-run-the-test-suite"><span class="header-section-number">11.3</span> Step 2: run the test suite</h2>
+<p><code>testthat::test_dir()</code> finds the <code>test-*.R</code> files in the directory and runs them together. Run this in the <strong>R Console</strong>:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>withr<span class="sc">::</span><span class="fu">with_dir</span>(</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  here<span class="sc">::</span><span class="fu">here</span>(),</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">source</span>(<span class="st">"pipelines/workshop_support.R"</span>)</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>workshop_dir <span class="ot">&lt;-</span> <span class="fu">workshop_output_dir</span>()</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>pipeline_script <span class="ot">&lt;-</span> here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"workspace"</span>, <span class="st">"_targets.R"</span>)</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>pipeline_store <span class="ot">&lt;-</span> here<span class="sc">::</span><span class="fu">here</span>(workshop_dir, <span class="st">"_targets"</span>)</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>summary_path <span class="ot">&lt;-</span> here<span class="sc">::</span><span class="fu">here</span>(workshop_dir, <span class="st">"meta-summary.csv"</span>)</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(pipeline_script) <span class="sc">||</span> <span class="sc">!</span><span class="fu">file.exists</span>(summary_path)) {</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stop</span>(<span class="st">"Run the Get back on track command at the top of this lesson."</span>)</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>before <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(summary_path)</span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>targets<span class="sc">::</span><span class="fu">tar_invalidate</span>(targets<span class="sc">::</span><span class="fu">everything</span>(), <span class="at">store =</span> pipeline_store)</span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>targets<span class="sc">::</span><span class="fu">tar_make</span>(<span class="at">script =</span> pipeline_script, <span class="at">store =</span> pipeline_store)</span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="fu">identical</span>(before, <span class="fu">read.csv</span>(summary_path))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>testthat<span class="sc">::</span><span class="fu">test_dir</span>(</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"workspace"</span>, <span class="st">"tests"</span>),</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">reporter =</span> <span class="st">"progress"</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<p>Expect <code>TRUE</code>, meaning that the two <code>meta-summary.csv</code> files (the original and new file) are identical. <code>tar_invalidate()</code> reruns the analysis and reuses the matching input and model pins.</p>
+<p>We should see 8 passes; one pass per expectation in the test suite. A test can contain more than one expectation.</p>
 </section>
-<section id="step-2-make-a-change-and-predict-the-rebuild" class="level2" data-number="11.3">
-<h2 data-number="11.3" class="anchored" data-anchor-id="step-2-make-a-change-and-predict-the-rebuild"><span class="header-section-number">11.3</span> Step 2: make a change and predict the rebuild</h2>
-<p>In <code>workspace/_targets.R</code>, find the <code>fit</code> target. Change <code>method.tau = "REML"</code> to <code>method.tau = "DL"</code> and save the file. The alternative estimator is called DerSimonian–Laird.</p>
+<section id="compare-estimators" class="level2" data-number="11.4">
+<h2 data-number="11.4" class="anchored" data-anchor-id="compare-estimators"><span class="header-section-number">11.4</span> Step 3: change the estimator and rerun</h2>
+<p>In the <code>fit</code> target in <code>workspace/_targets.R</code>, change <code>method.tau = "REML"</code> to <code>method.tau = "DL"</code> and save the file. DL stands for DerSimonian–Laird.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">file.edit</span>(pipeline_script)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">file.edit</span>(</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  pipeline_script</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<p>We run the targets pipeline, noting that the results of each step are cached. Modifying <code>fit</code> will invalidate the cache for that target and its dependencies. But other targets will not be re-run.</p>
+<p>Keep the dataset and other settings the same.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>targets<span class="sc">::</span><span class="fu">tar_outdated</span>(<span class="at">script =</span> pipeline_script, <span class="at">store =</span> pipeline_store)</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>targets<span class="sc">::</span><span class="fu">tar_make</span>(<span class="at">script =</span> pipeline_script, <span class="at">store =</span> pipeline_store)</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>after <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(summary_path)</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">rbind</span>(</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">REML =</span> before[, <span class="fu">c</span>(<span class="st">"pooled_r"</span>, <span class="st">"ci_lower"</span>, <span class="st">"ci_upper"</span>, <span class="st">"tau2"</span>)],</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">DL =</span> after[, <span class="fu">c</span>(<span class="st">"pooled_r"</span>, <span class="st">"ci_lower"</span>, <span class="st">"ci_upper"</span>, <span class="st">"tau2"</span>)]</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>after<span class="sc">$</span>pooled_r <span class="sc">-</span> before<span class="sc">$</span>pooled_r</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>targets<span class="sc">::</span><span class="fu">tar_outdated</span>(<span class="at">script =</span> pipeline_script, <span class="at">store =</span> pipeline_store)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>targets<span class="sc">::</span><span class="fu">tar_make</span>(<span class="at">script =</span> pipeline_script, <span class="at">store =</span> pipeline_store)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<p>Expect <code>pipeline_file</code>, <code>fit</code>, <code>result</code>, and <code>summary_file</code> to be run again.</p>
-<p>The input checks and predictive model branch remain up to date. Both pooled estimates round to <strong>0.363</strong>. Switching from REML to DL increases the pooled correlation by about <strong>0.00010</strong> in this dataset. Compare the reported heterogeneity and intervals for the two estimators.</p>
+<p>Rerun our set of tests:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>testthat<span class="sc">::</span><span class="fu">test_dir</span>(</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"workspace"</span>, <span class="st">"tests"</span>),</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">reporter =</span> <span class="st">"progress"</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>7 expectations should pass but the reference comparison should fail as we are no longer fitting the mixed effect model with REML.</p>
+<p>View the fields listed in the failure report, then compare their values in the output and reference CSVs.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">read.csv</span>(</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"pipelines"</span>, <span class="st">"exercise"</span>, <span class="st">"reference"</span>, <span class="st">"meta-summary.csv"</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(<span class="fu">c</span>(<span class="st">"pooled_r"</span>, <span class="st">"ci_lower"</span>, <span class="st">"ci_upper"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">cols =</span> <span class="fu">everything</span>(),</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="st">"field"</span>,</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_to =</span> <span class="st">"value"</span>,</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_transform =</span> <span class="fu">list</span>(<span class="at">value =</span> as.character)</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Restore <code>method.tau = "REML"</code>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">file.edit</span>(</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  pipeline_script</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Then rerun the pipeline and tests to recover the baseline.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>targets<span class="sc">::</span><span class="fu">tar_outdated</span>(<span class="at">script =</span> pipeline_script, <span class="at">store =</span> pipeline_store)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>targets<span class="sc">::</span><span class="fu">tar_make</span>(<span class="at">script =</span> pipeline_script, <span class="at">store =</span> pipeline_store)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>testthat<span class="sc">::</span><span class="fu">test_dir</span>(</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"workspace"</span>, <span class="st">"tests"</span>),</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">reporter =</span> <span class="st">"progress"</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>In brief, our statistical results can differ from a reference when the method for model fitting changes.</p>
 </section>
-<section id="step-3-update-the-report" class="level2" data-number="11.4">
-<h2 data-number="11.4" class="anchored" data-anchor-id="step-3-update-the-report"><span class="header-section-number">11.4</span> Step 3: update the report</h2>
-<p>Run <code>render_workshop_report()</code> and reload <code>workspace/report.html</code>. The methods section now names the DerSimonian–Laird estimator.</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">render_workshop_report</span>()</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">browseURL</span>(</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"workspace"</span>, <span class="st">"report.html"</span>)</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</section>
-<section id="modify-checkpoint" class="level2" data-number="11.5">
-<h2 data-number="11.5" class="anchored" data-anchor-id="modify-checkpoint"><span class="header-section-number">11.5</span> Checkpoint</h2>
-<p>You reproduced the starting summary, saw a selective rebuild after an estimator change, and rendered a report for the updated analysis. <a href="../../pages/workshop/08_archiving.html">GitHub releases, Zenodo and archiving</a></p>
+<section id="testing-checkpoint" class="level2" data-number="11.5">
+<h2 data-number="11.5" class="anchored" data-anchor-id="testing-checkpoint"><span class="header-section-number">11.5</span> Checkpoint</h2>
+<p>You can use the test report to explain why the DL run passes the consistency checks and differs from the REML reference. Next, decide which materials a colleague would need to rerun and check the analysis. <a href="../../pages/workshop/08_archiving.html">GitHub releases, Zenodo and archiving</a></p>
 </section>
 <section id="further-reading" class="level2" data-number="11.6">
 <h2 data-number="11.6" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">11.6</span> Further reading</h2>
 <ul>
-<li>How <em>targets</em> decides what to rerun <span class="citation" data-cites="targets-manual">(<a href="../4_references.html#ref-targets-manual" role="doc-biblioref">Landau, n.d.</a>)</span>.</li>
-<li>Pooling correlations with <code>metacor()</code> <span class="citation" data-cites="meta-metacor">(<a href="../4_references.html#ref-meta-metacor" role="doc-biblioref">Schwarzer, n.d.</a>)</span>.</li>
+<li><a href="https://testthat.r-lib.org/reference/test_that.html">Writing a named test with testthat</a>.</li>
+<li><a href="https://testthat.r-lib.org/reference/test_dir.html">Running all tests in a directory</a>.</li>
 </ul>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
-<div id="ref-targets-manual" class="csl-entry" role="listitem">
-Landau, Will. n.d. <span>“The <span class="nocase">targets</span> <span>R</span> Package User Manual.”</span> <a href="https://books.ropensci.org/targets/">https://books.ropensci.org/targets/</a>.
-</div>
-<div id="ref-meta-metacor" class="csl-entry" role="listitem">
-Schwarzer, Guido. n.d. <span>“Meta-Analysis of Correlations with <span class="nocase">metacor()</span>.”</span> <a href="https://rdrr.io/cran/meta/man/metacor.html">https://rdrr.io/cran/meta/man/metacor.html</a>.
-</div>
-</div>
 </section>
 
 </main> <!-- /main -->
