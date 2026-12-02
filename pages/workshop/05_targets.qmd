@@ -108,14 +108,13 @@ if (!file.exists(pipeline_script)) {
 Try to run the pipeline and draw its dependency graph.
 
 ```{r health-targets-first-run, include = TRUE, echo = TRUE, eval = FALSE}
-tar_make(script = pipeline_script, store = pipeline_store)
-
 tar_visnetwork(
   script = pipeline_script,
   store = pipeline_store,
   targets_only = TRUE,
   outdated = TRUE
 )
+tar_make(script = pipeline_script, store = pipeline_store)
 ```
 
 Nothing connects `result` to `summary_file` and the `fit` step has thrown an error. The run stops at a TODO placeholder.
